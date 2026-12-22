@@ -8,3 +8,5 @@ cd ..
 world() { [ -s "data/$1.jpg" ] || node data/terrain.mjs "$1" -180 -80 180 83.5 4 $2; }
 world world "" & world world_paper paper & world world_night night & world world_floor floor & wait
 [ -s data/atlantic.elev ] || node data/terrain.mjs atlantic -78 33 0 48 7 3d floor iso500
+region() { [ -s "data/$1.jpg" ] || node data/terrain.mjs "$@"; }
+region tonga 175.5 -23.5 189 -15.5 8 floor & region redsea 24 6 66 36 6 floor & region baltic 4 52.5 34 67 6 floor & wait

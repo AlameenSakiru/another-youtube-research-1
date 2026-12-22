@@ -1,0 +1,24 @@
+// A simplified picture of the world's undersea cables, drawn by hand from public knowledge of where cables run.
+// It is not a survey: say "simplified routes" on screen. Longitudes may pass 180 so Pacific routes stay in one piece.
+import { clamp, inv, ease, lerp, glow } from './engine.mjs'
+import { mx, my } from './map.mjs'
+export const WORLD = [
+  [[-74, 40.2], [-60, 41.5], [-40, 46], [-20, 50], [-5.6, 50]], [[-72.9, 40.7], [-55, 42.5], [-30, 48], [-10.2, 51.6]], [[-75.9, 36.8], [-58, 39.5], [-33, 44], [-12, 46.8], [-2.1, 46.6]], [[-63.5, 44.5], [-50, 47], [-30, 53], [-10, 54.6]], [[-74, 39.6], [-45, 50], [-18, 58], [-3, 60.2], [4, 57], [8, 55.6]],
+  [[-80, 26.6], [-68, 24], [-52, 9], [-38.5, -3.6]], [[-38.5, -3.6], [-28, 10], [-20, 25], [-12, 35], [-8.9, 37.9]], [[-38.5, -3.6], [-15, -6], [4, -8.6], [13.2, -8.8]], [[-74.1, 40.1], [-60, 20], [-42, 3], [-32, -8], [-37, -19], [-43, -23]], [[-43, -23], [-46, -27], [-54, -35.4]],
+  [[-9.4, 38.6], [-13, 32], [-19, 20], [-19, 13], [-14, 6], [-4, 3.4], [3.4, 5.6], [5, 0], [9, -9], [11, -21], [17.8, -33.6]], [[17.8, -33.6], [22, -37], [32, -31], [37, -23], [42, -14], [43, -4], [50, 4], [53, 11.6], [45, 12], [42.8, 13.6]],
+  [[5.3, 43.2], [8, 39.4], [11, 37.6], [15, 35.8], [24, 34], [31.6, 31.6]], [[32.6, 29.8], [35.4, 25.6], [38.4, 20], [42.6, 13.4], [45.5, 11.9], [52, 13.2], [62, 17], [72.6, 19]], [[60, 17], [61, 22.4], [57.4, 25.3], [52, 26.4]], [[72.6, 19], [74, 9], [80, 5], [92, 6], [97, 5.8], [100.6, 3], [103.6, 1.2]], [[80.3, 13], [88, 9], [95, 6.4]],
+  [[104.2, 1.3], [106.4, 5], [110.6, 10], [114.6, 17], [114.3, 22]], [[114.6, 17], [119.4, 20.6], [123, 24.4], [129, 29.4], [136, 33], [140, 34.7]], [[122, 31], [126, 31.4], [131, 31], [139, 33.6]], [[140.2, 34.8], [160, 42], [180, 46], [205, 47], [236, 45.4]], [[140.2, 34.7], [165, 37], [190, 38.5], [215, 37.5], [239, 34.4]], [[121, 13.6], [130, 14], [144.8, 13.5], [165, 17], [188, 20], [202, 21.2], [220, 28], [241.6, 33.6]],
+  [[144.8, 13.5], [147, 1], [156, -11], [158, -25], [151.4, -33.8]], [[151.4, -33.8], [163, -35], [174.6, -36.6]], [[174.8, -36.4], [178.2, -18.4], [196, 0], [202, 21.2]], [[115.6, -32], [108, -20], [105.2, -8], [106.4, -3], [104.2, 1.2]], [[115.6, -32], [95, -16], [76, 6], [62, 17]], [[130.8, -12.3], [123, -10.6], [112, -9.6], [105.2, -7.4]],
+  [[-118.5, 33.8], [-112, 21], [-95, 10], [-83, 5], [-83, -4], [-78.4, -12.4], [-73, -32.8]], [[-80, 26.6], [-85.4, 22], [-82, 14], [-79.8, 9.5]], [[-124.4, 47.8], [-135, 52], [-148, 58.6], [-151.6, 59.4]], [[-5, 58.8], [-12, 61], [-20, 63.3]], [[-20, 63.3], [-38, 59.8], [-46, 60.6]], [[16, 69.4], [17, 74], [15.4, 78]], [[24.9, 59.9], [20, 57.6], [18.6, 55.6], [12, 54.4]], [[21, 55.8], [19, 56.6], [18.4, 57]],
+]
+const spline = w => { const o = [], cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3); for (let i = 0; i < w.length - 1; i++) { const p = [w[i - 1] || w[i], w[i], w[i + 1], w[i + 2] || w[i + 1]]; for (let j = 0; j < 12; j++) o.push([0, 1].map(q => cr(p[0][q], p[1][q], p[2][q], p[3][q], j / 12))) } o.push(w.at(-1)); return o }
+const cache = new Map()
+/** Screen polylines for every visible copy of a route */
+export function lines(cam, way) { if (!cache.has(way)) cache.set(way, spline(way)); const s = cache.get(way), o = []; for (const k of [-1, 0, 1]) { const P = s.map(([lo, la]) => [(mx(lo) + k - cam.x) * cam.S + cam.W / 2, (my(la) - cam.y) * cam.S + cam.H / 2]); if (P.some(q => q[0] > -200 && q[0] < cam.W + 200)) o.push(P) } return o }
+function cut(P, p) { let L = 0; const d = [0]; for (let i = 1; i < P.length; i++) d.push(L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const t = L * p, o = [P[0]]; for (let i = 1; i < P.length; i++) { if (d[i] <= t) o.push(P[i]); else { const f = (t - d[i - 1]) / (d[i] - d[i - 1] || 1); o.push([lerp(P[i - 1][0], P[i][0], f), lerp(P[i - 1][1], P[i][1], f)]); break } } return o }
+/** One glowing cable. p = how much is drawn, dots = moving light */
+export function wire(c, cam, way, p, { color = '#ffcf3f', w = 3, a = 1, dots = 0, t = 0, speed = .12, seed = 0 } = {}) {
+  if (p <= 0 || a <= 0) return; for (const P of lines(cam, way)) { const q = cut(P, clamp(p)); c.save(); c.lineCap = c.lineJoin = 'round'; for (const [m, al] of [[4.5, .13], [2.2, .22], [1, 1]]) { c.globalAlpha = a * al; c.strokeStyle = color; c.lineWidth = w * m; c.beginPath(); q.forEach((z, i) => i ? c.lineTo(...z) : c.moveTo(...z)); c.stroke() } c.restore(); for (let i = 0; i < dots; i++) { const f = (t * speed + i / dots + seed * .37) % 1; if (f < p) { const z = cut(P, f).at(-1); glow(c, z[0], z[1], w * 6.5, '#fff2b0', .95 * a) } } }
+}
+/** The whole network, drawing itself cable by cable */
+export function network(c, cam, p, o = {}) { WORLD.forEach((r, i) => { const st = (i * 7 % WORLD.length) / WORLD.length * .6; wire(c, cam, r, ease.io(inv(st, st + .4, p)), { w: 2.6, dots: o.dots ?? 2, ...o, seed: i }) }) }

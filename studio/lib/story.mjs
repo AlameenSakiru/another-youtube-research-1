@@ -26,7 +26,7 @@ export function scrim(c, side, a = .8, W = 1920, H = 1080) { if (a <= 0) return;
 // ---------- maps ----------
 /** Loads terrain pictures and softens the edges of regional ones so they melt into the world map underneath */
 export async function loadTerrain(names) {
-  const out = {}; for (const n of names) { const t = await Terrain.load(n); if (n !== 'world') { const { width: w, height: h } = t.img, cv = createCanvas(w, h), x = cv.getContext('2d'); x.drawImage(t.img, 0, 0); x.globalCompositeOperation = 'destination-in'; const f = Math.min(w, h) * .09
+  const out = {}; for (const n of names) { const t = await Terrain.load(n); if (!n.startsWith('world')) { const { width: w, height: h } = t.img, cv = createCanvas(w, h), x = cv.getContext('2d'); x.drawImage(t.img, 0, 0); x.globalCompositeOperation = 'destination-in'; const f = Math.min(w, h) * .09
     for (const [a, b, c2, d] of [[0, 0, f, 0], [w, 0, w - f, 0], [0, 0, 0, f], [0, h, 0, h - f]]) { x.fillStyle = linear(x, a, b, c2, d, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,1)']]); x.fillRect(0, 0, w, h) } t.img = cv } out[n] = t } return out
 }
 /** A relief map scene. cam: [[when, lon, lat, zoom, ease], ...]. els draw on the map, hud draws on the screen. */

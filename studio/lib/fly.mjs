@@ -43,6 +43,6 @@ export class Fly {
     }
     x2.putImageData(id, 0, 0); c.save(); c.globalAlpha *= a; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(cv, 0, 0, W, H); c.restore()
     return (lon, lat, up = 0) => { const [X, Y] = this.xy(lon, lat), ex2 = (X - px) * mpp, ny = -(Y - py) * mpp, d = ex2 * sn + ny * cs, s = ex2 * cs - ny * sn, hh = this.height(X, Y) + up; if (d < near) return { x: -999, y: -999, seen: false, d }
-      const x = (s / d * F + w / 2) / q, y = (hor + (cam - hh * ex) * F / d) / q; let seen = true; for (let i = 1; i < 60; i++) { const f = i / 60, H1 = this.height(lerp(px, X, f), lerp(py, Y, f)) * ex, line = lerp(cam, (hh + 60) * ex, f); if (H1 > line + 30) { seen = false; break } } return { x, y, seen, d } }
+      const x = (s / d * F + w / 2) / q, y = (hor + (cam - hh * ex) * F / d) / q; let seen = true; for (let i = 1; i < 60; i++) { const f = i / 60, H1 = this.height(lerp(px, X, f), lerp(py, Y, f)) * ex, line = lerp(cam, (hh + 60) * ex, f); if (H1 > line + 30 + d * .0022) { seen = false; break } } return { x, y, seen, d } }
   }
 }

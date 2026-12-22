@@ -66,7 +66,7 @@ const cv = createCanvas(OW, OH), ctx = cv.getContext('2d')
 
 async function encode(a, b, out) {
   const ff = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${OW}x${OH}`, '-r', String(fps), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
-    '-c:v', 'libx264', '-preset', opt.draft ? 'ultrafast' : 'medium', '-crf', opt.draft ? '26' : String(ep.crf || 18), '-profile:v', 'high', '-bf', '2', '-g', String(fps), '-threads', '2',
+    '-c:v', 'libx264', '-preset', opt.draft ? 'ultrafast' : 'veryfast', '-crf', opt.draft ? '26' : '15', '-profile:v', 'high', '-bf', '2', '-g', String(fps), '-threads', '2',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out], { stdio: ['pipe', 'inherit', 'inherit'] })
   const done = new Promise((r, j) => ff.on('close', code => code ? j(new Error('ffmpeg ' + code)) : r()))
   for (let i = a; i < b; i++) { frame(ctx, i / fps); if (!ff.stdin.write(Buffer.from(cv.data()))) await new Promise(r => ff.stdin.once('drain', r)); if ((i - a) % 150 === 149 && process.send) process.send(150) }
@@ -107,7 +107,17 @@ let doneF = 0
 const { fork } = await import('node:child_process')
 await Promise.all([scoreJob, ...segs.map(([a, b, out]) => new Promise((r, j) => { const w = fork(path.join(ROOT, 'render.mjs'), [slug, '--worker', `${a}-${b}`, '--out', out, '--scale', String(scale), '--fps', String(fps), ...(opt.draft ? ['--draft'] : [])], { stdio: ['ignore', 'inherit', 'inherit', 'ipc'] }); w.on('message', n => { doneF += n; if (doneF % 3000 < 150) console.log(`  ${Math.round(doneF / (B - A) * 100)}%`) }); w.on('close', c => c ? j(new Error('render worker failed')) : r()) }))])
 writeFileSync(path.join(build, 'segs.txt'), segs.map(s => `file '${s[2]}'`).join('\n'))
-const final = partial ? path.join(build, 'slice.mp4') : path.join(outDir, 'video.mp4')
+const final = path.join(build, partial ? 'slice.mp4' : 'master.mp4')
 run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(build, 'segs.txt'), '-ss', String(A / fps), '-i', path.join(build, 'mix.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-t', String((B - A) / fps), '-movflags', '+faststart', final])
 segs.forEach(s => rmSync(s[2]))
 console.log(`${path.relative(process.cwd(), final)}  ${((B - A) / fps / 60).toFixed(2)} min  ${(statSync(final).size / 1048576).toFixed(1)} MB  rendered in ${Math.round((Date.now() - t0) / 1000)}s`)
+
+// ---------- 6. two files to keep: the best one to upload, and one under GitHub's 100 MB limit for safe storage ----------
+if (!partial && !opt.draft) {
+  const t1 = Date.now(), MB = 1048576, LIMIT = 94 * MB, hq = path.join(outDir, 'video-hq.mp4'), small = path.join(outDir, 'video.mp4'), base = ['-hide_banner', '-loglevel', 'error', '-y', '-i', final], tags = ['-pix_fmt', 'yuv420p', '-profile:v', 'high', '-g', String(fps * 2), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart']
+  run('ffmpeg', [...base, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(ep.crf || 21), ...tags, '-c:a', 'copy', hq])
+  if (statSync(hq).size <= LIMIT) { run('cp', [hq, small]); rmSync(hq) } else {
+    const vb = Math.floor((LIMIT * 8 / TOTAL - 165000) / 1000), log = path.join(build, 'pass'), v = ['-vf', 'hqdn3d=1.2:1.2:4:4', '-c:v', 'libx264', '-preset', 'slow', '-b:v', `${vb}k`, '-maxrate', `${vb * 4}k`, '-bufsize', `${vb * 8}k`, '-passlogfile', log, ...tags]
+    run('ffmpeg', [...base, ...v, '-pass', '1', '-an', '-f', 'null', '-']); run('ffmpeg', [...base, ...v, '-pass', '2', '-c:a', 'aac', '-b:a', '160k', small]) }
+  for (const f of [hq, small]) if (existsSync(f)) console.log(`${path.relative(process.cwd(), f)}  ${(statSync(f).size / MB).toFixed(1)} MB`); console.log(`encoded in ${Math.round((Date.now() - t1) / 1000)}s`)
+}

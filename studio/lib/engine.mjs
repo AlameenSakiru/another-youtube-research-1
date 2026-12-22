@@ -31,8 +31,9 @@ export const ease = {
 export const E = e => typeof e === 'function' ? e : ease[e || 'io']
 export function rng(seed) { let a = seed >>> 0 || 1; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
 export const wobble = (t, seed = 0, f = .35) => Math.sin(t * f * TAU + seed * 1.7) * .6 + Math.sin(t * f * 2.31 * TAU + seed * 4.1) * .4
-export const hex = (h, a = 1) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})` }
-export const mix = (h1, h2, t) => { const a = parseInt(h1.slice(1), 16), b = parseInt(h2.slice(1), 16), c = s => Math.round(lerp(a >> s & 255, b >> s & 255, clamp(t))); return '#' + ((1 << 24) + (c(16) << 16) + (c(8) << 8) + c(0)).toString(16).slice(1) }
+const full = h => h.length === 4 ? '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3] : h // '#fff' -> '#ffffff'
+export const hex = (h, a = 1) => { const n = parseInt(full(h).slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})` }
+export const mix = (h1, h2, t) => { const a = parseInt(full(h1).slice(1), 16), b = parseInt(full(h2).slice(1), 16), c = s => Math.round(lerp(a >> s & 255, b >> s & 255, clamp(t))); return '#' + ((1 << 24) + (c(16) << 16) + (c(8) << 8) + c(0)).toString(16).slice(1) }
 export const fmt = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
 
 // ---------- the clock a scene draws with ----------
@@ -106,7 +107,7 @@ export function rise(c, str, x, y, p, o = {}) {
   c.restore(); return lines.length * lh
 }
 /** A line that draws itself. pts [[x,y],...] */
-export function drawLine(c, pts, p, { color = '#fff', w = 4, dash, cap = 'round', head = 0, glow } = {}) {
+export function drawLine(c, pts, p, { color = '#fff', w = 4, dash, cap = 'round', head = 0, glow } = {}) { if (!pts || pts.length < 2) return;
   if (p <= 0) return
   let L = 0; const seg = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d }
   let left = L * clamp(p), last = pts[0], ang = 0

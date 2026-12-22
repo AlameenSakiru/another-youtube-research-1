@@ -1,0 +1,33 @@
+// Music sections and sound effects. Refs are the {markers} in script.mjs.
+export const MUSIC = [
+  ['hook', 'tension', -1], ['dive', 'wonder', 0], ['send', 'curious', 0], ['network', 'drive', -1], ['shelf', 'curious', 0], ['shelf', 'tension', 0, 'us-.3'], ['armour', 'curious', 0], ['edge', 'wonder', 0], ['quake', 'tension', 0], ['quake', 'silence', 0, 'thirteen-1.2'], ['quake', 'drive', 0, 'aval-1.4'], ['plain', 'calm', 1], ['inside', 'curious', 0], ['lay', 'drive', -1],
+  ['queen', 'curious', 0], ['queen', 'calm', 0, 'dead-2.6'], ['growth', 'drive', 0], ['ridge', 'wonder', 0], ['sats', 'curious', 0], ['tonga', 'tension', 0], ['repair', 'calm', 1], ['repair', 'curious', 0, 'cut+.6'], ['hook1866', 'wonder', 0], ['choke', 'drive', -1], ['why', 'curious', 0], ['climb', 'wonder', 1], ['arrive', 'calm', 1], ['back', 'drive', 1], ['outro', 'wonder', 1],
+]
+export const SFX = {
+  hook: [['ms-.2', 'draw'], ['up', 'swish'], ['down-.05', 'impact', -3]],
+  dive: [['flash', 'chime', -3], ['hose', 'pop', -2], ['water', 'riser', -8], ['water+.1', 'impact', -6], ['breaks', 'tick'], ['five', 'pop', -3], ['y', 'chime', -5]],
+  send: [['msg', 'pop'], ['msg+.12', 'pop', -5], ['bits', 'tick'], ['bits+.12', 'tick', -2], ['bits+.24', 'tick', -4], ['mast', 'swish'], ['light', 'chime', -4], ['beach', 'whoosh', -8], ['clear', 'swish', -4]],
+  network: [['six', 'draw'], ['moon-.6', 'whoosh', -5], ['share', 'impact', -7], ['far', 'swish', -5]],
+  shelf: [['go', 'chime'], ['go-1', 'tick'], ['go-.5', 'tick'], ['danger', 'impact', -7], ['shark-1', 'swish'], ['zero', 'impact', -4], ['us', 'pop'], ['anchor', 'impact', -6], ['pct', 'pop'], ['week', 'tick'], ['since', 'tick']],
+  armour: [['armour', 'draw'], ['five', 'pop', -3], ['plough', 'draw', 2], ['ends', 'riser', -7], ['ends+.2', 'impact', -4]],
+  edge: [['k', 'tick'], ['four', 'impact', -7], ['puzzle', 'chime', -5]],
+  quake: [['quake', 'impact', 1], ['six', 'tick'], ['six+.12', 'tick'], ['six+.24', 'tick'], ['wait', 'pop', -5], ['next', 'tick'], ['far-.2', 'tick'], ['far+.5', 'tick'], ['thirteen', 'impact', -4], ['aval-.2', 'riser', -5], ['aval', 'impact', -1], ['hundreds', 'whoosh', -4], ['timed', 'chime', -4]],
+  plain: [['quiet', 'chime', -8], ['wrong', 'pop', -5]],
+  hose: [['off-.1', 'draw', 1], ['mm', 'pop', -3], ['lies', 'chime', -9]],
+  inside: [['l0', 'swish'], ['l1', 'swish'], ['l2', 'swish'], ['l3', 'swish'], ['l4', 'chime', -2], ['pack', 'pop', -3], ['flicker', 'tick'], ['tb', 'impact', -5], ['eight', 'draw']],
+  amp: [['k56', 'draw'], ['box', 'pop'], ['bright', 'chime', -2], ['n118', 'swish'], ['power', 'draw'], ['volts', 'impact', -5], ['sea', 'whoosh', -7]],
+  lay: [['ship', 'swish'], ['kg', 'impact', -6], ['hand', 'draw'], ['out', 'draw']],
+  queen: [['y1858', 'impact', -7], ['q98', 'tick'], ['q98+.3', 'tick'], ['q98+.6', 'tick'], ['h16', 'pop', -4], ['fw', 'impact', -5], ['fw+.7', 'impact', -9], ['dead', 'impact', -8]],
+  growth: [['y1866', 'pop', -2], ['y1956', 'pop', -2], ['y1988', 'pop', -2], ['now', 'chime'], ['again-.2', 'riser', -8], ['again', 'impact', -5]],
+  ridge: [['rise', 'riser', -10], ['mar', 'impact', -7], ['three', 'pop', -4], ['apart', 'draw'], ['wider', 'draw', -3]],
+  sats: [['why', 'swish'], ['star', 'chime', -6], ['s700', 'pop'], ['one', 'swish'], ['c500', 'pop'], ['win', 'tick'], ['win+.5', 'tick'], ['win+1', 'tick'], ['win+1.6', 'tick'], ['beat', 'impact', -7]],
+  tonga: [['onlyone', 'pop', -3], ['boom-.05', 'impact', 4], ['v122', 'whoosh', -3], ['k89', 'impact', -4], ['d38-1.3', 'tick'], ['d38-.7', 'tick'], ['d38-.1', 'tick'], ['d38+.6', 'tick'], ['d38+1.2', 'pop']],
+  repair: [['echo-1.4', 'chime', -5], ['echo', 'tick'], ['hook', 'draw'], ['catch', 'impact', -7], ['cut', 'impact', -2], ['end1', 'swish'], ['end2', 'swish'], ['splice+.8', 'chime', -4], ['loop-1.6', 'draw']],
+  hook1866: [['four-1', 'draw'], ['caught', 'impact', -6], ['still-.6', 'whoosh', -4], ['sixty', 'swish'], ['twenty', 'pop', -3]],
+  choke: [['own', 'draw'], ['own+3.2', 'swish'], ['own+4.8', 'swish'], ['three', 'pop', -3], ['where', 'draw'], ['ninety', 'impact', -7], ['cut4', 'tick', 3], ['cut4+.22', 'tick', 3], ['cut4+.44', 'tick', 3], ['cut4+.66', 'impact', -7], ['balt+.5', 'pop'], ['balt+1.2', 'pop'], ['gulf', 'impact', -8]],
+  why: [['notice+1.6', 'pop'], ['more', 'draw'], ['another', 'swish'], ['oneroad', 'impact', -7], ['ww-2.4', 'draw', 2]],
+  climb: [['climb', 'riser', -10], ['sun', 'chime', -2], ['t32', 'impact', -7]],
+  arrive: [['mast2', 'swish'], ['phone-.1', 'pop', 1], ['reply', 'pop', 3], ['reply+.1', 'chime', -3]],
+  back: [['r1', 'whoosh', -3], ['r2', 'whoosh', -3], ['r3', 'whoosh', -3], ['t65', 'impact', -5], ['blink-.9', 'tick']],
+  outro: [['cloud', 'chime', -7], ['ship', 'draw', -3], ['line-1', 'draw', 1], ['sub', 'pop', -3]],
+}

@@ -6,15 +6,15 @@ const poly = (c, pts, fill) => { c.beginPath(); pts.forEach(([x, y], i) => i ? c
 const tube = (c, x, y, w, h, col, { hi = .55, lo = .62 } = {}) => linear(c, 0, y - h / 2, 0, y + h / 2, [[0, mix(col, '#000000', lo * .8)], [.28, mix(col, '#ffffff', hi)], [.5, col], [1, mix(col, '#000000', lo)]])
 
 // ---------- undersea cable ----------
-export const FIBRES = ['#5ad1ff', '#ffb347', '#7ee787', '#c58b5a', '#b9c2cc', '#ffffff', '#ff6b6b', '#4a5568', '#ffe066', '#b388ff', '#ff9ecf', '#66e0d0']
+export const FIBRES = ['#5ad1ff', '#ffb347', '#7ee787', '#c58b5a', '#b9c2cc', '#ffffff', '#ff6b6b', '#4a5568', '#ffe066', '#b388ff', '#ff9ecf', '#66e0d0', '#9be7ff', '#ffd3a1', '#c7f5c4', '#e3b5ff']
 /** Deep-sea cable, peeled back in steps. show = 0..1 per layer, from the outside in. Tip points right. Natural size about 1100 x 190 */
 export const LAYERS = [['Polyethylene', '#3a4657', 178, 0], ['Copper tube', '#d98841', 104, 250], ['Steel wires', '#aeb9c6', 88, 440], ['Steel tube', '#8794a3', 44, 640], ['Glass fibres', '#dff6ff', 30, 800]]
 export function cutaway(c, { show = [1, 1, 1, 1, 1], len = 1100, pulse = 0, t = 0 } = {}) {
   for (let i = LAYERS.length - 1; i >= 0; i--) {
-    const [, col, d, back] = LAYERS[i], x1 = lerp(len - 180, len - 180 - (LAYERS.length - 1 - i) * 175 + 90, clamp(show[i])), a = i === 0 ? 1 : 1; if (a <= 0) continue
-    c.save(); c.translate(-len / 2, 0)
+    const [, col, d, back] = LAYERS[i], x1 = lerp(len - 180, len - 180 - (LAYERS.length - 1 - i) * 175 + 90, clamp(show[i])), a = i === 4 ? clamp(show[3] * 3) : 1; if (a <= 0) continue
+    c.save(); c.globalAlpha *= a; c.translate(-len / 2, 0)
     if (i === 4) { // fibres fan out at the tip
-      const n = 12; for (let k = 0; k < n; k++) { const f = (k - (n - 1) / 2) / n, spread = clamp(show[4]) * 96, x0 = 160, y0 = f * 24, xe = len - 20 - Math.abs(f) * 90, ye = f * (30 + spread); c.strokeStyle = FIBRES[k]; c.lineWidth = 5; c.lineCap = 'round'; const xt = len - 262; c.beginPath(); c.moveTo(x0, y0); c.lineTo(xt, y0); c.bezierCurveTo(xt + 70, y0, xt + 90, ye * .8, xe, ye); c.stroke(); if (pulse) { const u = (t * .9 + k * .37) % 1, px = lerp(xt, xe, u), py = lerp(y0, ye, ease.sine(u)); glow(c, px, py, 34, '#fff2b0', .9 * pulse * clamp(show[4])) } glow(c, xe, ye, 26, '#fff2b0', .75 * clamp(show[4]) * (.7 + .3 * Math.sin(t * 5 + k))) }
+      const n = 16; for (let k = 0; k < n; k++) { const f = (k - (n - 1) / 2) / n, spread = clamp(show[4]) * 130, x0 = 160, y0 = f * 24, xe = len - 20 - Math.abs(f) * 90, ye = f * (30 + spread); c.strokeStyle = FIBRES[k]; c.lineWidth = 4.4; c.lineCap = 'round'; const xt = len - 262; c.beginPath(); c.moveTo(x0, y0); c.lineTo(xt, y0); c.bezierCurveTo(xt + 70, y0, xt + 90, ye * .8, xe, ye); c.stroke(); if (pulse) { const u = (t * .9 + k * .37) % 1, px = lerp(xt, xe, u), py = lerp(y0, ye, ease.sine(u)); glow(c, px, py, 34, '#fff2b0', .9 * pulse * clamp(show[4])) } glow(c, xe, ye, 26, '#fff2b0', .75 * clamp(show[4]) * (.7 + .3 * Math.sin(t * 5 + k))) }
     } else {
       c.beginPath(); c.rect(0, -d / 2, x1, d); c.fillStyle = tube(c, 0, 0, x1, d, col); c.fill()
       if (i === 2) { c.save(); c.beginPath(); c.rect(0, -d / 2, x1, d); c.clip(); c.lineWidth = 3; for (let x = -100; x < x1 + 100; x += 19) { c.strokeStyle = 'rgba(20,28,40,.55)'; c.beginPath(); c.moveTo(x, -d / 2); c.quadraticCurveTo(x + 26, 0, x + 78, d / 2); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.28)'; c.beginPath(); c.moveTo(x + 6, -d / 2); c.quadraticCurveTo(x + 32, 0, x + 84, d / 2); c.stroke() } c.restore() }
@@ -31,7 +31,14 @@ export function crossSection(c, r, { show = 1, t = 0, lit = 1 } = {}) {
   if (q(.55, .75) > 0) { c.save(); c.globalAlpha *= q(.55, .75); c.beginPath(); c.arc(0, 0, R(.56), 0, TAU); c.fillStyle = radial(c, -R(.2), -R(.2), R(.8), [[0, '#ffbf80'], [.6, '#d98841'], [1, '#8a4b1c']]); c.fill(); c.restore() }
   if (q(.3, .6) > 0) { c.save(); c.globalAlpha *= q(.3, .6); c.beginPath(); c.arc(0, 0, R(.52), 0, TAU); c.fillStyle = '#26303d'; c.fill(); for (const [n, d, s] of [[16, .455, .066], [8, .315, .098]]) for (let i = 0; i < n; i++) { const a = i / n * TAU + (n === 8 ? .39 : 0), x = Math.cos(a) * R(d), y = Math.sin(a) * R(d); c.beginPath(); c.arc(x, y, R(s) * .96, 0, TAU); c.fillStyle = radial(c, x - R(s) * .35, y - R(s) * .4, R(s) * 1.5, [[0, '#f3f7fb'], [.5, '#a5b1bf'], [1, '#4c5866']]); c.fill() } c.restore() }
   if (q(.12, .4) > 0) { c.save(); c.globalAlpha *= q(.12, .4); c.beginPath(); c.arc(0, 0, R(.2), 0, TAU); c.fillStyle = '#93a1b1'; c.fill(); c.beginPath(); c.arc(0, 0, R(.168), 0, TAU); c.fillStyle = '#0d2233'; c.fill(); c.restore() }
-  const n = 12; for (let i = 0; i < n; i++) { const a = i / n * TAU + .2, d = i % 3 === 0 ? .055 : .118, x = Math.cos(a) * R(d), y = Math.sin(a) * R(d), k = clamp(show * 6 - i * .3); if (k <= 0) continue; if (lit) glow(c, x, y, R(.075), FIBRES[i], .75 * k * lit * (.75 + .25 * Math.sin(t * 6 + i * 2))); c.beginPath(); c.arc(x, y, R(.017) * k, 0, TAU); c.fillStyle = mix(FIBRES[i], '#ffffff', .55); c.fill() }
+  const n = 16; for (let i = 0; i < n; i++) { const inner = i < 5, a = (inner ? i / 5 : (i - 5) / 11) * TAU + .2, d = inner ? .052 : .122, x = Math.cos(a) * R(d), y = Math.sin(a) * R(d), k = clamp(show * 6 - i * .25); if (k <= 0) continue; if (lit) glow(c, x, y, R(.066), FIBRES[i], .75 * k * lit * (.75 + .25 * Math.sin(t * 6 + i * 2))); c.beginPath(); c.arc(x, y, R(.017) * k, 0, TAU); c.fillStyle = mix(FIBRES[i], '#ffffff', .55); c.fill() }
+}
+/** Shore-end cable: the thin deep-sea cable inside rings of steel armour. r = outer radius, core = radius of the thin cable inside */
+export function armoured(c, r, core, { show = 1, fly = 0, t = 0 } = {}) {
+  const q = (a, b) => clamp((show - a) / (b - a)), disc = (R, f) => { c.beginPath(); c.arc(0, 0, R, 0, TAU); c.fillStyle = f; c.fill() }, rings = [[core + (r - core) * .26, 20], [core + (r - core) * .66, 28]]
+  if (q(.75, 1) > 0 && !fly) { c.save(); c.globalAlpha *= q(.75, 1); disc(r, radial(c, -r * .3, -r * .35, r * 1.5, [[0, '#4d4438'], [.6, '#2b251e'], [1, '#14110d']])); c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.25)'; c.stroke(); c.restore() }
+  rings.forEach(([R, n], j) => { const w = Math.PI * R / n * .98; for (let i = 0; i < n; i++) { const k = clamp(show * 2.6 - .35 - j * .5 - i / n * .8), out = fly * (260 + (i * 53 % 90) * 5); if (k <= 0 || fly >= 1) continue; const a = i / n * TAU + j * .1 + fly * .5, D = R + (1 - ease.out(k)) * 130 + out, x = Math.cos(a) * D, y = Math.sin(a) * D + fly * fly * 300; c.save(); c.globalAlpha *= k * (1 - fly); c.beginPath(); c.arc(x, y, w, 0, TAU); c.fillStyle = radial(c, x - w * .35, y - w * .4, w * 1.6, [[0, '#f3f7fb'], [.5, '#97a4b3'], [1, '#414c59']]); c.fill(); c.restore() } })
+  crossSection(c, core, { show: 1, t })
 }
 /** Optical amplifier housing with cable tails. Natural width about 760 */
 export function repeater(c, { on = 1, t = 0, len = 1600 } = {}) {

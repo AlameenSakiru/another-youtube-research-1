@@ -26,6 +26,8 @@ await Promise.all(Array.from({ length: 12 }, async () => { while (jobs.length) a
 // land mask from the same coastlines the map shapes use, so edges line up exactly
 const mask = createCanvas(W, H), mq = mask.getContext('2d'); { const S = N * T, k = S / 4096; for (const o of [-1, 0, 1]) { mq.setTransform(k, 0, 0, k, (o * N - x0) * T, -y0 * T); mq.fillStyle = '#fff'; mq.fill(countries(z >= 6 ? '10m' : '50m').land) } }
 const M = mq.getImageData(0, 0, W, H).data
+// the source has blocky, partly missing depths for the Caspian Sea, so it is drawn as one even lake
+for (let j = 0; j < H; j++) { const la = Math.atan(Math.sinh(Math.PI * (1 - 2 * (y0 * T + j + .5) / (N * T)))) * 57.2958; if (la < 36 || la > 47.7) continue; for (let i = 0; i < W; i++) { const lo = (((x0 * T + i + .5) / (N * T) % 1 + 1) % 1) * 360 - 180; if (lo > 46 && lo < 55.5 && M[(j * W + i) * 4] < 128) el[j * W + i] = -120 } }
 const ci = await loadImage(path.join(ROOT, 'data/landcolour.jpg')), cw = 7200, chh = 3600, cc = createCanvas(cw, chh), cq = cc.getContext('2d'); cq.drawImage(ci, 0, 0); const C = cq.getImageData(0, 0, cw, chh).data
 const out = createCanvas(W, H), oq = out.getContext('2d'), id = oq.createImageData(W, H), o = id.data
 const exag = clamp(22 / 2 ** (z - 4), 1.6, 22) // flatter zooms need more vertical exaggeration to read

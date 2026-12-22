@@ -4,7 +4,7 @@ import { geoDistance } from 'd3-geo'
 const R = 6371.0088, D2R = Math.PI / 180
 
 /** Approximate path of a Virginia Beach to Bilbao cable. Operators do not publish exact positions, so this is simplified. */
-export const TRANSATLANTIC = [[-76.02, 36.77], [-75.3, 36.72], [-74.62, 36.78], [-73.6, 37.05], [-71, 37.7], [-66, 38.5], [-59, 39.2], [-52, 39.8], [-45, 40.3], [-38, 40.9], [-31, 41.5], [-24, 42.3], [-17, 43.3], [-11.5, 44.35], [-7.5, 44.75], [-4.6, 44.45], [-3.55, 43.85], [-3.02, 43.4]]
+export const TRANSATLANTIC = [[-76.02, 36.77], [-75.3, 36.72], [-74.62, 36.78], [-73.6, 37.05], [-71, 37.7], [-66, 38.25], [-60.6, 38.55], [-52, 39.6], [-45, 40.4], [-38, 41.2], [-31, 41.9], [-24, 42.6], [-17, 43.4], [-11.5, 44.35], [-7.5, 44.75], [-4.6, 44.45], [-3.55, 43.85], [-3.02, 43.4]]
 
 export class Route {
   constructor(way, { step = 2, length } = {}) {

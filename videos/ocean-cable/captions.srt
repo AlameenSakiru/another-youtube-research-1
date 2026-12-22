@@ -1,0 +1,1022 @@
+1
+00:00:00,350 --> 00:00:02,580
+Press send on a message in Virginia,
+
+2
+00:00:02,870 --> 00:00:05,640
+and about thirty-two
+thousandths of a second later,
+
+3
+00:00:05,880 --> 00:00:06,880
+it's in Spain.
+
+4
+00:00:07,108 --> 00:00:09,848
+It didn't go up, to a
+satellite. It went down.
+
+5
+00:00:10,680 --> 00:00:14,430
+Five kilometres down, across the
+floor of the Atlantic,
+
+6
+00:00:14,670 --> 00:00:18,850
+as a flicker of light, inside a
+cable about as thick as a garden
+
+7
+00:00:18,850 --> 00:00:19,540
+hose.
+
+8
+00:00:19,762 --> 00:00:22,032
+This is the real shape of that floor,
+
+9
+00:00:22,182 --> 00:00:25,742
+with the water taken away. And we're
+going to ride the cable the
+
+10
+00:00:25,742 --> 00:00:27,122
+whole way across.
+
+11
+00:00:27,338 --> 00:00:30,468
+We'll see what breaks it,
+nearly four times a week.
+
+12
+00:00:30,838 --> 00:00:35,228
+It isn't sharks. And we'll see how you
+mend a wire that's five kilometres
+
+13
+00:00:35,228 --> 00:00:39,598
+under the sea. That part
+hasn't changed since 1866.
+
+14
+00:00:40,616 --> 00:00:43,706
+So, our message. It's
+evening in Virginia Beach,
+
+15
+00:00:43,706 --> 00:00:45,536
+and the middle of the night in Bilbao.
+
+16
+00:00:45,916 --> 00:00:46,736
+"You awake?"
+
+17
+00:00:46,955 --> 00:00:49,645
+The phone chops that into ones and zeros,
+
+18
+00:00:49,905 --> 00:00:52,435
+and shouts them by radio to
+the nearest mast.
+
+19
+00:00:52,670 --> 00:00:55,260
+That's nearly the only time
+it touches the air.
+
+20
+00:00:55,620 --> 00:00:58,460
+From here on it's light,
+flickering through glass,
+
+21
+00:00:58,590 --> 00:01:00,530
+under the street and down to the beach.
+
+22
+00:01:00,748 --> 00:01:04,478
+A real message might stop at a data
+centre or two on the way.
+
+23
+00:01:04,858 --> 00:01:06,388
+We'll give ours a clear run.
+
+24
+00:01:07,419 --> 00:01:10,319
+Here, under the sand, the
+wire leaves America.
+
+25
+00:01:10,679 --> 00:01:13,499
+It's one of about six hundred
+working cables like it.
+
+26
+00:01:13,959 --> 00:01:18,129
+Laid end to end, they'd stretch one
+and a half million kilometres.
+
+27
+00:01:18,449 --> 00:01:20,209
+That's nearly to the Moon and back,
+
+28
+00:01:20,209 --> 00:01:20,959
+twice.
+
+29
+00:01:21,180 --> 00:01:24,700
+And they carry more than ninety-nine
+per cent of the data that moves
+
+30
+00:01:24,700 --> 00:01:28,740
+between continents. Phone
+calls. Bank transfers.
+
+31
+00:01:29,030 --> 00:01:31,990
+This video, if you're watching
+from far enough away.
+
+32
+00:01:33,271 --> 00:01:34,861
+Clock at zero. Go.
+
+33
+00:01:35,886 --> 00:01:38,346
+For the first hundred and
+fifteen kilometres,
+
+34
+00:01:38,626 --> 00:01:41,426
+the sea is only about a
+hundred metres deep.
+
+35
+00:01:41,806 --> 00:01:45,056
+And this is the most dangerous
+part of the whole trip.
+
+36
+00:01:45,275 --> 00:01:48,285
+You've probably heard that sharks
+chew through the internet.
+
+37
+00:01:48,735 --> 00:01:51,265
+The people who look after
+these cables checked.
+
+38
+00:01:51,655 --> 00:01:57,545
+From 2007 to 2014, the number of
+faults caused by sharks was zero.
+
+39
+00:01:57,762 --> 00:02:01,052
+It's us. Fishing gear,
+dragged along the bottom.
+
+40
+00:02:01,372 --> 00:02:04,432
+Anchors that slip, or get
+dropped in the wrong place.
+
+41
+00:02:04,832 --> 00:02:08,082
+In 2024, those two caused
+eighty-six per cent of the breaks.
+
+42
+00:02:09,425 --> 00:02:11,905
+It happens about two hundred times a year.
+
+43
+00:02:12,215 --> 00:02:14,875
+That's nearly four a week. On average,
+
+44
+00:02:14,875 --> 00:02:17,175
+one has broken in the last two days.
+
+45
+00:02:17,392 --> 00:02:19,992
+And you didn't notice.
+We'll come back to why.
+
+46
+00:02:21,015 --> 00:02:23,485
+So near the shore, the cable wears armour.
+
+47
+00:02:23,945 --> 00:02:26,565
+Steel wire, wrapped around it in layers,
+
+48
+00:02:26,765 --> 00:02:29,135
+until it's up to five centimetres thick.
+
+49
+00:02:29,361 --> 00:02:33,291
+Then a plough cuts a groove in the
+sea bed and tucks the cable in,
+
+50
+00:02:33,561 --> 00:02:35,221
+half a metre to a metre down.
+
+51
+00:02:35,448 --> 00:02:38,118
+That works for as long as
+there's shallow sand to dig.
+
+52
+00:02:38,448 --> 00:02:40,468
+And then, America ends.
+
+53
+00:02:41,739 --> 00:02:45,719
+This is the edge of the continent.
+In about ten kilometres,
+
+54
+00:02:45,719 --> 00:02:48,759
+the floor drops from a hundred
+metres to a thousand.
+
+55
+00:02:49,159 --> 00:02:51,959
+Then it keeps going, down
+to four thousand.
+
+56
+00:02:52,177 --> 00:02:55,627
+A slope like this once set a puzzle
+that took twenty-three years
+
+57
+00:02:55,627 --> 00:02:56,317
+to solve.
+
+58
+00:02:57,345 --> 00:03:02,545
+November the eighteenth, 1929. An
+earthquake shakes the sea floor
+
+59
+00:03:02,545 --> 00:03:06,085
+south of Newfoundland, and twelve
+telegraph cables break.
+
+60
+00:03:06,425 --> 00:03:09,815
+Six of them go almost at
+once. That makes sense.
+
+61
+00:03:10,033 --> 00:03:13,053
+But the other six wait. One snaps. Then,
+
+62
+00:03:13,053 --> 00:03:15,373
+hours later, another. Then another.
+
+63
+00:03:15,713 --> 00:03:17,453
+Each one further out than the last,
+
+64
+00:03:17,453 --> 00:03:19,173
+for more than thirteen hours.
+
+65
+00:03:19,395 --> 00:03:22,555
+What kind of earthquake takes
+thirteen hours to cut a wire?
+
+66
+00:03:23,178 --> 00:03:26,268
+In 1952, two scientists worked it out.
+
+67
+00:03:26,758 --> 00:03:28,938
+The shaking had set off an avalanche.
+
+68
+00:03:29,368 --> 00:03:32,318
+A huge mass of mud and sand broke loose,
+
+69
+00:03:32,558 --> 00:03:36,698
+ran down the slope, and kept on
+running across the deep sea floor,
+
+70
+00:03:36,698 --> 00:03:40,408
+for hundreds of kilometres, cutting
+each cable as it got there.
+
+71
+00:03:40,637 --> 00:03:44,877
+Nobody had ever seen one of these.
+But the cables had recorded the
+
+72
+00:03:44,877 --> 00:03:47,707
+exact minute it passed. They had timed it,
+
+73
+00:03:47,917 --> 00:03:51,767
+at somewhere between sixty-five and a
+hundred kilometres an hour.
+
+74
+00:03:53,334 --> 00:03:56,274
+Five milliseconds in, and
+everything goes quiet.
+
+75
+00:03:56,624 --> 00:04:01,014
+This is the abyssal plain. Five
+kilometres of water overhead.
+
+76
+00:04:01,294 --> 00:04:03,994
+Five hundred times the
+pressure at the surface.
+
+77
+00:04:04,304 --> 00:04:05,354
+No light at all.
+
+78
+00:04:05,579 --> 00:04:08,289
+Also, no fishing boats, and no anchors.
+
+79
+00:04:08,629 --> 00:04:11,329
+So the engineers do
+something that sounds wrong.
+
+80
+00:04:12,359 --> 00:04:13,819
+They take the armour off.
+
+81
+00:04:14,042 --> 00:04:17,422
+Out here, the whole cable is
+seventeen to twenty-one millimetres
+
+82
+00:04:17,422 --> 00:04:21,192
+across. And it isn't buried.
+It just lies there,
+
+83
+00:04:21,192 --> 00:04:22,792
+on the mud, in the dark.
+
+84
+00:04:23,827 --> 00:04:26,287
+Peel it open, and this is what you find.
+
+85
+00:04:26,607 --> 00:04:30,517
+Plastic. A skin of copper. A
+rope of steel wires,
+
+86
+00:04:30,517 --> 00:04:32,547
+to take the strain on the way down.
+
+87
+00:04:32,927 --> 00:04:35,717
+A thin steel tube. And inside the tube,
+
+88
+00:04:35,717 --> 00:04:39,717
+sixteen threads of glass, each not
+much wider than a human hair.
+
+89
+00:04:39,943 --> 00:04:43,573
+Those threads are the internet.
+Everything else is packaging.
+
+90
+00:04:43,791 --> 00:04:45,851
+Our message is a flicker in one of them,
+
+91
+00:04:46,041 --> 00:04:48,481
+in a colour too red for any eye to see.
+
+92
+00:04:48,911 --> 00:04:52,921
+Together, all sixteen can carry
+about two hundred terabits,
+
+93
+00:04:53,061 --> 00:04:57,251
+every second. That's eight
+million people watching in 4K,
+
+94
+00:04:57,341 --> 00:04:58,331
+all at once.
+
+95
+00:04:59,352 --> 00:05:02,242
+But light fades, even in glass this clear.
+
+96
+00:05:02,652 --> 00:05:06,632
+So every fifty-six kilometres, the
+cable swells into one of these.
+
+97
+00:05:06,952 --> 00:05:11,152
+It's an amplifier. A laser lights up a
+stretch of specially treated
+
+98
+00:05:11,152 --> 00:05:14,052
+glass, our tired flicker
+passes through it,
+
+99
+00:05:14,052 --> 00:05:17,482
+and comes out bright again. It
+never stops being light.
+
+100
+00:05:17,703 --> 00:05:20,633
+There are about a hundred and
+eighteen of them between here and
+
+101
+00:05:20,633 --> 00:05:23,492
+Spain, and every one needs electricity.
+
+102
+00:05:23,903 --> 00:05:27,722
+That's what the copper is for.
+Cables like this are powered from
+
+103
+00:05:27,722 --> 00:05:30,573
+the beach, at up to
+fifteen thousand volts.
+
+104
+00:05:30,796 --> 00:05:34,696
+And electricity needs a way back.
+But there is no second wire.
+
+105
+00:05:34,836 --> 00:05:35,986
+They use the ocean.
+
+106
+00:05:37,008 --> 00:05:40,398
+So how do you get more than six
+thousand kilometres of glass onto
+
+107
+00:05:40,398 --> 00:05:42,618
+the bottom of the sea without snapping it?
+
+108
+00:05:43,138 --> 00:05:44,798
+Slowly, from a ship.
+
+109
+00:05:45,016 --> 00:05:48,456
+This cable weighs more than four
+and a half thousand tonnes.
+
+110
+00:05:48,796 --> 00:05:52,306
+It goes into the hold in coils, and
+those coils are still guided
+
+111
+00:05:52,306 --> 00:05:55,526
+by hand, by people walking
+round and round,
+
+112
+00:05:55,626 --> 00:05:58,586
+day and night. Then the ship sets off,
+
+113
+00:05:58,726 --> 00:06:02,246
+and lets it out over the stern, all
+the way to the other side.
+
+114
+00:06:03,265 --> 00:06:06,025
+People have been doing this for
+longer than you'd think.
+
+115
+00:06:06,465 --> 00:06:10,555
+The first cable across this
+ocean went down in 1858.
+
+116
+00:06:10,805 --> 00:06:13,385
+Before the car. Before the light bulb.
+
+117
+00:06:13,607 --> 00:06:17,607
+Queen Victoria sent the American
+president ninety-eight words.
+
+118
+00:06:17,967 --> 00:06:19,837
+It took about sixteen hours.
+
+119
+00:06:20,061 --> 00:06:24,381
+New York was so excited that the
+fireworks set fire to City Hall.
+
+120
+00:06:24,598 --> 00:06:26,558
+Within weeks the cable was failing.
+
+121
+00:06:26,868 --> 00:06:28,758
+By the end of October, it was dead.
+
+122
+00:06:30,228 --> 00:06:34,388
+They tried again in 1866, with the
+biggest ship in the world,
+
+123
+00:06:34,388 --> 00:06:37,058
+and that one lasted. Eight words a minute.
+
+124
+00:06:37,281 --> 00:06:40,421
+In 1956, the first telephone cable:
+
+125
+00:06:40,711 --> 00:06:44,271
+thirty-five calls at once,
+between two whole continents.
+
+126
+00:06:44,701 --> 00:06:47,651
+In 1988, the first one made of glass.
+
+127
+00:06:47,901 --> 00:06:49,521
+Forty thousand calls.
+
+128
+00:06:49,739 --> 00:06:52,969
+And now, this. Take the
+Queen's ninety-eight words,
+
+129
+00:06:52,969 --> 00:06:55,379
+and send them down our
+cable at full speed.
+
+130
+00:06:55,749 --> 00:06:58,159
+You could send them forty billion times.
+
+131
+00:06:58,389 --> 00:06:59,319
+Every second.
+
+132
+00:07:00,988 --> 00:07:04,048
+Twenty-one milliseconds. And
+the floor is rising.
+
+133
+00:07:04,269 --> 00:07:08,359
+This is the Mid-Atlantic Ridge. It's
+part of the longest mountain
+
+134
+00:07:08,359 --> 00:07:11,859
+range on Earth, and hardly
+anyone has ever seen it.
+
+135
+00:07:12,379 --> 00:07:15,569
+The peaks stand about three
+kilometres above the plain,
+
+136
+00:07:15,789 --> 00:07:19,309
+and their tops are still nearly two
+kilometres under the waves.
+
+137
+00:07:19,532 --> 00:07:22,882
+Right here, two halves of the
+Earth's crust are pulling apart,
+
+138
+00:07:23,132 --> 00:07:27,482
+by about two centimetres a year. So
+our cable to Spain crosses a
+
+139
+00:07:27,482 --> 00:07:29,812
+gap that gets a little wider every year.
+
+140
+00:07:30,846 --> 00:07:33,356
+So why not skip all this,
+and use satellites?
+
+141
+00:07:33,579 --> 00:07:36,269
+It's a fair question, so
+here's a fair answer.
+
+142
+00:07:36,649 --> 00:07:40,009
+This is Starlink. Almost ten
+thousand satellites,
+
+143
+00:07:40,009 --> 00:07:42,419
+by far the biggest fleet ever launched.
+
+144
+00:07:42,819 --> 00:07:46,929
+In March 2026, all of them together
+could send down a little over
+
+145
+00:07:46,929 --> 00:07:50,359
+seven hundred terabits a
+second. For the whole planet.
+
+146
+00:07:50,582 --> 00:07:55,202
+One single new cable across the
+Atlantic is designed for about five
+
+147
+00:07:55,202 --> 00:07:55,812
+hundred.
+
+148
+00:07:56,033 --> 00:07:58,563
+Satellites win where a cable can't go.
+
+149
+00:07:59,013 --> 00:08:03,563
+Ships, planes, deserts, disasters. For
+moving the bulk of the world's
+
+150
+00:08:03,563 --> 00:08:06,153
+data, the hose is very hard to beat.
+
+151
+00:08:07,176 --> 00:08:10,026
+Which is why it hurts so much
+when you only have one.
+
+152
+00:08:10,247 --> 00:08:14,967
+On the fifteenth of January 2022, a
+volcano exploded in the sea
+
+153
+00:08:14,967 --> 00:08:19,187
+off Tonga. It set off the same kind
+of avalanche that cut those
+
+154
+00:08:19,187 --> 00:08:25,327
+cables in 1929, only faster: up to a
+hundred and twenty-two kilometres
+
+155
+00:08:25,327 --> 00:08:29,607
+an hour. It wrecked eighty-nine
+kilometres of the only cable that
+
+156
+00:08:29,607 --> 00:08:31,727
+joined Tonga to the rest of the world.
+
+157
+00:08:31,952 --> 00:08:34,712
+It took thirty-eight days to
+get that cable back.
+
+158
+00:08:35,734 --> 00:08:38,829
+And this is how you do it. It's
+how everyone does it.
+
+159
+00:08:39,049 --> 00:08:42,939
+First, engineers on the shore flash
+light down the broken fibre
+
+160
+00:08:42,939 --> 00:08:46,779
+and time the echo. That tells
+them roughly where it stops.
+
+161
+00:08:47,079 --> 00:08:49,899
+Then a ship sails out,
+waits above the spot,
+
+162
+00:08:49,899 --> 00:08:50,989
+and lowers a hook.
+
+163
+00:08:51,220 --> 00:08:54,180
+It really is just a hook,
+on a very long rope.
+
+164
+00:08:54,580 --> 00:08:57,200
+They drag it across the sea
+bed until it catches.
+
+165
+00:08:57,470 --> 00:08:59,310
+And then it does something strange.
+
+166
+00:08:59,530 --> 00:09:01,780
+It cuts the cable. On purpose.
+
+167
+00:09:01,995 --> 00:09:05,115
+Because there isn't enough slack to
+lift a cable that far in one
+
+168
+00:09:05,115 --> 00:09:08,115
+piece. So they bring up one
+end, and then the other.
+
+169
+00:09:08,375 --> 00:09:10,795
+And in a clean room, on a rolling ship,
+
+170
+00:09:10,795 --> 00:09:14,025
+somebody joins the glass.
+Thread by thread.
+
+171
+00:09:14,335 --> 00:09:15,305
+Hair to hair.
+
+172
+00:09:15,526 --> 00:09:18,766
+Then they lower it back down, with
+the extra length laid out to
+
+173
+00:09:18,766 --> 00:09:21,356
+one side in a loop. Like a scar.
+
+174
+00:09:22,372 --> 00:09:27,201
+In 1866, the ship that laid that first
+good cable went back to look
+
+175
+00:09:27,201 --> 00:09:29,092
+for one it had lost the year before.
+
+176
+00:09:29,642 --> 00:09:32,424
+It lowered a hook, about
+four kilometres down,
+
+177
+00:09:32,424 --> 00:09:33,489
+and it caught it.
+
+178
+00:09:33,709 --> 00:09:35,759
+That was a hundred and sixty years ago.
+
+179
+00:09:36,079 --> 00:09:37,176
+We are still doing it.
+
+180
+00:09:37,896 --> 00:09:41,646
+There are only about sixty ships in
+the world that can lay or mend
+
+181
+00:09:41,646 --> 00:09:45,816
+these cables. Fewer than twenty of
+them do nothing but repairs.
+
+182
+00:09:46,835 --> 00:09:50,325
+So who owns all this? It used
+to be phone companies.
+
+183
+00:09:50,695 --> 00:09:54,425
+Ours is half Telxius, a
+Spanish cable company,
+
+184
+00:09:54,575 --> 00:09:57,115
+a quarter Microsoft, and a quarter Meta.
+
+185
+00:09:57,645 --> 00:10:01,695
+The tech giants now use about three
+quarters of all the capacity
+
+186
+00:10:01,695 --> 00:10:02,855
+between countries.
+
+187
+00:10:03,077 --> 00:10:06,077
+And look at where the cables
+run. They bunch up.
+
+188
+00:10:06,427 --> 00:10:09,817
+More than ninety per cent of the
+capacity between Europe and Asia
+
+189
+00:10:09,817 --> 00:10:14,107
+squeezes through the Red
+Sea. In September 2025,
+
+190
+00:10:14,277 --> 00:10:18,767
+four cables were cut there, probably by
+one ship dragging its anchor.
+
+191
+00:10:19,000 --> 00:10:23,100
+In November 2024, two went in
+two days in the Baltic.
+
+192
+00:10:23,530 --> 00:10:26,680
+Swedish investigators couldn't
+say if it was deliberate.
+
+193
+00:10:27,100 --> 00:10:30,650
+In 2026, the worry was the
+Strait of Hormuz.
+
+194
+00:10:31,668 --> 00:10:33,638
+So, with nearly four breaks a week,
+
+195
+00:10:33,638 --> 00:10:37,298
+why didn't you notice? Because the
+best defence isn't armour,
+
+196
+00:10:37,298 --> 00:10:39,838
+and it isn't the navy. It's more cable.
+
+197
+00:10:40,248 --> 00:10:43,708
+When one line goes dark, your
+data takes another road.
+
+198
+00:10:43,926 --> 00:10:47,016
+Tonga had one road. That was
+the whole problem.
+
+199
+00:10:47,233 --> 00:10:51,623
+So everyone keeps building. Meta is
+planning a single cable fifty
+
+200
+00:10:51,623 --> 00:10:55,283
+thousand kilometres long. That's
+longer than the Equator.
+
+201
+00:10:56,764 --> 00:10:59,824
+Now, back to our message.
+Thirty-one milliseconds,
+
+202
+00:10:59,824 --> 00:11:03,844
+and the floor is climbing again.
+Four thousand metres of slope.
+
+203
+00:11:04,084 --> 00:11:08,084
+One narrow shelf. And then, for the
+first time since America,
+
+204
+00:11:08,084 --> 00:11:08,734
+sunlight.
+
+205
+00:11:08,967 --> 00:11:11,757
+Arrietara beach, just outside Bilbao.
+
+206
+00:11:12,007 --> 00:11:13,497
+Thirty-two milliseconds.
+
+207
+00:11:14,519 --> 00:11:16,529
+Up through the sand. Under the street.
+
+208
+00:11:16,529 --> 00:11:18,569
+Out of a mast. And into a phone.
+
+209
+00:11:19,789 --> 00:11:20,669
+"I am now."
+
+210
+00:11:21,992 --> 00:11:24,022
+And the answer goes all the way back.
+
+211
+00:11:24,312 --> 00:11:26,682
+Down the slope. Over the mountains.
+
+212
+00:11:26,682 --> 00:11:30,122
+Across the plain. Up into
+America. There and back,
+
+213
+00:11:30,122 --> 00:11:32,692
+in about sixty-five
+thousandths of a second.
+
+214
+00:11:32,982 --> 00:11:34,692
+A quick blink takes longer.
+
+215
+00:11:35,718 --> 00:11:38,218
+We like to say the
+internet is in the cloud.
+
+216
+00:11:38,588 --> 00:11:41,338
+It's on the bottom of the sea,
+in threads of glass,
+
+217
+00:11:41,338 --> 00:11:44,148
+in the dark. And somewhere
+out there tonight,
+
+218
+00:11:44,148 --> 00:11:45,538
+there's a ship with a hook.
+
+219
+00:11:45,769 --> 00:11:49,919
+Next: the line in the Pacific where
+today turns into tomorrow,
+
+220
+00:11:50,109 --> 00:11:52,039
+and the countries that keep moving it.
+
+221
+00:11:52,439 --> 00:11:55,239
+And if you want to see how the
+rest of the planet runs,
+
+222
+00:11:55,289 --> 00:11:58,519
+subscribe. There's a lot
+more of it down here.
