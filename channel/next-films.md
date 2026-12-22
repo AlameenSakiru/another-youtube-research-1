@@ -59,6 +59,14 @@ If one of the first three films takes off, make its follow-up first and push the
 - **Thumbnail:** an arrow pointing the wrong way up a river: "BACKWARDS".
 - **Backup titles:** "This River Flows Backwards Every Year", "The River That Ends in a Desert"
 
+## In reserve: Where the World's Silver Really Comes From
+
+- **The question:** the world uses far more silver than its silver mines dig up. Where does the rest come from?
+- **The surprise:** most of it is a by-product of mining other metals.
+- **Why it's strong:** a film about gold was one new geology channel's first video and has 882,000 views. Silver prices were among the most-searched topics of 2026.
+- **Check:** the by-product share and today's production figures. Explain the rocks and give no price advice.
+- **Use it** when a slot opens after 14 January, or sooner if the planet films are winning.
+
 ## To start one
 
 Ask Claude: "Build film 4 from channel/next-films.md." It writes the fact sheet first, then the script, the pictures and the thumbnails, using everything in `studio/`.
