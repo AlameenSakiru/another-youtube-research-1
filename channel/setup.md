@@ -12,7 +12,7 @@ Do these in order, today. Steps 2 to 4 have waiting times you don't control, so 
 6. **Paste the description and keywords** into *Customisation* and *Settings*. Put your name where the description says [YOUR NAME].
 7. **Set the audience.** *Settings > Channel > Advanced settings*: "No, set this channel as not made for kids".
 8. **Set your country** in *Settings > Channel > Basic info*. It decides whether the 500-subscriber step is open to you.
-9. **Upload film one.** Its title, description, tags and pinned comment have copy buttons in the launch tracker. The same text is in `videos/ocean-cable/upload.md`.
+9. **Upload film one.** Its title, description, tags and pinned comment have copy buttons in the launch tracker. The same text is in `videos/ocean-cable/upload.md`. Once it's public, make it the first thing new visitors see: *Customisation > Home tab > Add section > [Channel trailer](https://support.google.com/youtube/answer/3219384?hl=en)*.
 
 If you already have an AdSense account, find its sign-in now. A new one is made inside YouTube Studio when you apply, and [can take several days to three weeks](https://support.google.com/youtube/answer/9914702?hl=en).
 
