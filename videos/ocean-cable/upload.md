@@ -75,9 +75,9 @@ The part that surprised us most: to mend a cable, the ship cuts it on purpose fi
 
 ## Settings
 - Category: Education. Language: English. Not made for kids.
-- Subtitles: upload captions.srt (Subtitles, Upload file, With timing).
+- Subtitles: upload ocean-cable-captions.srt (Subtitles, Upload file, With timing).
 - Thumbnail: thumbnail-a-down-here.jpg. Once Test & compare is unlocked, test it against thumbnail-b-message.jpg and thumbnail-c-hook.jpg.
 - End screen: the last 20 seconds have a box for a video (pick "best for viewer" until film two is out, then film two) and a circle for the subscribe button.
-- AI use question: the pictures are animation, so YouTube's rules don't require the label. Answer honestly that the narrator is a synthetic voice if the form asks about audio.
+- AI question: read how the form words it. The pictures are animation, and the voice is synthetic but copies nobody. If it asks about AI-made audio or voices, answer yes. If it only asks about real people or realistic scenes, answer no. When unsure, say yes: YouTube says disclosing doesn't limit reach or earnings.
 - Playlist: "Hidden systems".
 - Paid promotion: no. Comments: on.

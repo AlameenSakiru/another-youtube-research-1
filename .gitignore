@@ -21,4 +21,4 @@ studio/data/chad*
 studio/data/mars*.jpg
 
 # large master copies; the version under 100 MB is kept
-videos/*/video-hq.mp4
+videos/*/*-hq.mp4

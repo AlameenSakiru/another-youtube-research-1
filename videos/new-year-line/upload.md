@@ -76,12 +76,12 @@ Samoa deleted a Friday in 2011, and people still got paid for it. Which day of y
 ```
 
 ## Settings
-- Publish by 28 December, so it has a few days before New Year's Eve.
+- Publish on 26 December, and no later than the 28th, so it has a few days before New Year's Eve.
 - Category: Education. Language: English. Not made for kids.
-- Subtitles: upload captions.srt (Subtitles, Upload file, With timing).
+- Subtitles: upload new-year-line-captions.srt (Subtitles, Upload file, With timing).
 - Thumbnail: thumbnail-a-not-2027.jpg. Once Test & compare is unlocked, test it against thumbnail-b-two-years.jpg and thumbnail-c-bent-line.jpg.
 - End screen: the last 9 seconds have a box for a video (film one, then film three once it is out) and a circle for the subscribe button.
-- AI use question: the pictures are animation, so YouTube's rules don't require the label. Answer honestly that the narrator is a synthetic voice if the form asks about audio.
+- AI question: read how the form words it. The pictures are animation, and the voice is synthetic but copies nobody. If it asks about AI-made audio or voices, answer yes. If it only asks about real people or realistic scenes, answer no. When unsure, say yes: YouTube says disclosing doesn't limit reach or earnings.
 - Playlist: "Hidden systems".
 - After 2 January, change the title to "It Isn't 2027 Everywhere. Here's Where the Year Really Starts".
 - Paid promotion: no. Comments: on.

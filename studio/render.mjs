@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Script in, finished video out.
-//   node render.mjs <episode>                 full video -> ../videos/<episode>/video.mp4
+//   node render.mjs <episode>                 full video -> ../videos/<episode>/<episode>-hq.mp4, plus a copy under 100 MB
 //   node render.mjs <episode> --sheet 24      contact sheet of 24 frames (quick visual check)
 //   node render.mjs <episode> --still 3,12.5  full-size frames at those seconds
 //   node render.mjs <episode> --from 10 --to 25   just a slice, for checking motion
@@ -98,7 +98,7 @@ function srt() {
 }
 const outDir = path.join(ROOT, '..', 'videos', slug), partial = opt.from !== undefined || opt.to !== undefined
 const A = Math.round(+(opt.from || 0) * fps), B = Math.round(+(opt.to || TOTAL) * fps), jobs = +(opt.jobs || Math.min(4, os.cpus().length))
-if (!partial) { mkdirSync(outDir, { recursive: true }); writeFileSync(path.join(outDir, 'captions.srt'), srt())
+if (!partial) { mkdirSync(outDir, { recursive: true }); writeFileSync(path.join(outDir, `${slug}-captions.srt`), srt())
   const ch = ep.scenes.map((s, i) => s.chapter && [Math.floor(tl.scenes[i].s), s.chapter]).filter(Boolean); if (ch.length) { ch[0][0] = 0; writeFileSync(path.join(build, 'chapters.txt'), ch.map(([t, n]) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')} ${n}`).join('\n') + '\n') } }
 
 // ---------- 5. render in parallel, then join ----------
@@ -114,7 +114,7 @@ console.log(`${path.relative(process.cwd(), final)}  ${((B - A) / fps / 60).toFi
 
 // ---------- 6. two files to keep: the best one to upload, and one under GitHub's 100 MB limit for safe storage ----------
 if (!partial && !opt.draft) {
-  const t1 = Date.now(), MB = 1048576, LIMIT = 94 * MB, hq = path.join(outDir, 'video-hq.mp4'), small = path.join(outDir, 'video.mp4'), base = ['-hide_banner', '-loglevel', 'error', '-y', '-i', final], tags = ['-pix_fmt', 'yuv420p', '-profile:v', 'high', '-g', String(fps * 2), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart']
+  const t1 = Date.now(), MB = 1048576, LIMIT = 94 * MB, hq = path.join(outDir, `${slug}-hq.mp4`), small = path.join(outDir, `${slug}.mp4`), base = ['-hide_banner', '-loglevel', 'error', '-y', '-i', final], tags = ['-pix_fmt', 'yuv420p', '-profile:v', 'high', '-g', String(fps * 2), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart']
   run('ffmpeg', [...base, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(ep.crf || 21), ...tags, '-c:a', 'copy', hq])
   if (statSync(hq).size <= LIMIT) { run('cp', [hq, small]); rmSync(hq) } else {
     const vb = Math.floor((LIMIT * 8 / TOTAL - 165000) / 1000), log = path.join(build, 'pass'), v = ['-vf', 'hqdn3d=1.2:1.2:4:4', '-c:v', 'libx264', '-preset', 'slow', '-b:v', `${vb}k`, '-maxrate', `${vb * 4}k`, '-bufsize', `${vb * 8}k`, '-passlogfile', log, ...tags]

@@ -22,13 +22,19 @@ A contact sheet: 40 frames on one page. Use it to check the film before renderin
 node render.mjs <film>
 ```
 
-The full film. It writes `videos/<film>/video-hq.mp4` (the one to upload), a copy under 100 MB, and `captions.srt`.
+The full film. It writes `videos/<film>/<film>-hq.mp4` (the one to upload), a copy under 100 MB called `<film>.mp4`, and `<film>-captions.srt`.
 
 ```bash
 node thumb.mjs <film> && node kit.mjs <film>
 ```
 
 Thumbnails, then the upload sheet with title, description, chapters, sources and tags.
+
+```bash
+node tracker.mjs
+```
+
+Copies every upload sheet into the launch tracker page, behind its copy buttons. Add a new film to the list at the top of `tracker.mjs` first.
 
 Useful extras: `--still 12.5,40` draws single frames, `--from 30 --to 60` renders part of a film, `--draft --scale .5` makes a quick rough copy.
 
@@ -37,10 +43,10 @@ Useful extras: `--still 12.5,40` draws single frames, `--from 30 --to 60` render
 | File | What it holds |
 |---|---|
 | `facts.md` | Every claim with its source. Written before the script |
-| `script.mjs` | The narration. `{word}` marks a moment the pictures can follow; `[2011\|twenty eleven]` shows one thing and says another |
+| `script.mjs` | The narration. `{word}` marks a moment the pictures can follow; `[1.5M\|one and a half million]` shows one thing and says another. Plain years are read naturally |
 | `episode.mjs` | Voice, music, scene order, sounds |
 | `scenes*.mjs` | One drawing function per scene |
-| `cues.mjs` | Checks that every moment used in the pictures exists in the script |
+| `cues.mjs` | When each piece of music and each sound effect plays |
 | `thumbs.mjs`, `meta.mjs` | Thumbnails and upload text |
 | `lexicon.json` | How to say unusual names |
 

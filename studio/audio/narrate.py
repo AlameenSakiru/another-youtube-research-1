@@ -169,7 +169,8 @@ class Aligner:
     def __call__(self, a, tokens):
         pieces = [re.findall(r"[a-z]+(?:'[a-z]+)?|\d+(?:[.,:]\d+)*", t["said"].lower().replace("\u2019", "'")) for t in tokens]
         flat = [self.known(w) for ws in pieces for w in ws]
-        pcm = resample_poly(a, 1, 3); pcm = (np.clip(pcm / (np.max(np.abs(pcm)) + 1e-9) * .8, -1, 1) * 32767).astype(np.int16).tobytes()
+        pcm = resample_poly(np.pad(a, (0, int(.35 * SR))), 1, 3)  # the silence keeps a short last word from being dropped
+        pcm = (np.clip(pcm / (np.max(np.abs(pcm)) + 1e-9) * .8, -1, 1) * 32767).astype(np.int16).tobytes()
         self.d.set_align_text(" ".join(flat)); self.d.start_utt(); self.d.process_raw(pcm, full_utt=True); self.d.end_utt()
         seg = [(g.start_frame / 100, (g.end_frame + 1) / 100) for g in self.d.seg() if g.word[0] not in "<[" and not g.word.startswith("++")]
         if len(seg) != len(flat):
