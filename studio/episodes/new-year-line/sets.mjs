@@ -55,7 +55,9 @@ const DL = J('dateline.json'), oldX = y => y > -5 || y < -51.5 ? 180 : y > -15.5
 export function dateline(c, m, { p = 1, kiri = 1, samoa = 1, ghost = 0, w = 9, col = RED, a = 1, dash } = {}) {
   if (a <= 0 || p <= 0) return; const P = []; (ghost > 0 ? [...DL.filter(q => q[1] > 34), [180, 33.6], [lerp(180, 171.6, ghost), 32], [lerp(180, 171.6, ghost), 26.6], [180, 25], ...DL.filter(q => q[1] < 24)] : kiri > .002 ? DL : DL.filter(q => q[0] < 198)).forEach(([x, y]) => { const q = y < 8 && y > -11.7 ? kiri : y <= -11.7 && y > -15.2 ? samoa : 1; P.push(m.pt(lerp(y < 40 && y > -45.1 ? oldX(y) : x, x, q), y)) })
   // vertices of the bulge collapse onto the old line when it is not there yet
-  c.save(); c.globalAlpha *= a; drawLine(c, P, p, { color: 'rgba(251,246,232,.75)', w: w * 2.1 }); drawLine(c, P, p, { color: col, w, dash }); c.restore()
+  // the line sits where the map wraps round: keep it in one piece, and draw it on whichever side shows
+  for (let i = 1; i < P.length; i++) { while (P[i][0] - P[i - 1][0] > m.S / 2) P[i][0] -= m.S; while (P[i][0] - P[i - 1][0] < -m.S / 2) P[i][0] += m.S }
+  c.save(); c.globalAlpha *= a; for (const o of [-m.S, 0, m.S]) { const Q = P.map(([x, y]) => [x + o, y]); if (!Q.some(([x]) => x > -60 && x < W + 60)) continue; drawLine(c, Q, p, { color: 'rgba(251,246,232,.75)', w: w * 2.1 }); drawLine(c, Q, p, { color: col, w, dash }) } c.restore()
 }
 // ---------- props ----------
 /** A page from a wall calendar */
