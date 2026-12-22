@@ -48,7 +48,7 @@ Two gaps are still open. I found no planet simulations with rules like a 1,000-h
 
 **Copying fails.** Many of the small channels copy the leader's look: pixel lettering, a yellow arrow, "I infected one...". History shows it more clearly. One channel's ["The ENTIRE History of Coca-Cola"](https://www.youtube.com/@CEOzoned) has 2.1 million views, and the 13 copies I found have at most 236 each. Every video needs its own rule and its own ending.
 
-**YouTube could refuse ads.** Its rules turn down channels that use ["a highly similar storyline template across multiple videos"](https://support.google.com/youtube/answer/1311392?hl=en), but allow a series where each video has its own story. Running a real simulation is the best protection, because a different rule gives a different result. So far, vidIQ's estimate shows ad income for 9 of the 12 successful simulation channels that are at least three weeks old. That estimate is a model, not proof of approval.
+**YouTube could refuse ads.** Its rules turn down channels that use ["a highly similar storyline template across multiple videos"](https://support.google.com/youtube/answer/1311392?hl=en), but allow a series where each video has its own story. Running a real simulation is the best protection, because a different rule gives a different result. I checked the niche against YouTube's live rules in the [policy check](<Simulation niche policy check.md>): it fits, on five conditions. So far, vidIQ's estimate shows ad income for 9 of the 12 successful simulation channels that are at least three weeks old. That estimate is a model, not proof of approval.
 
 **Each video is more work.** The winners' videos typically run 26 minutes, and they posted about eight in their first weeks. I tested the drawing speed on the computer I use. A 20-minute video would take roughly 2 to 3 hours to draw, before the writing and checking. One every day or two is realistic.
 
@@ -62,14 +62,14 @@ Two gaps are still open. I found no planet simulations with rules like a 1,000-h
 ## A 14-day outline
 
 1. **Days 1 and 2:** choose the name, verify your phone number (needed for videos over 15 minutes and custom thumbnails), and pick three rules.
-2. **Days 3 to 14:** publish one planet video every day or two, about eight in all. Give each a new rule, and cut two Shorts from it.
+2. **Days 3 to 14:** publish one planet video about every two days, six to eight in all. Give each a new rule and a different ending, and cut two Shorts from it.
 3. **After three videos:** if none has reached about 5,000 views in two days, change the kind of rule, not just the title.
 4. **At 500 subscribers and 3,000 hours:** apply for [YouTube's first level](https://www.youtube.com/creators/earn/youtube-partner-program/), which allows fan payments. At 1,000 and 4,000, apply for ads. Do it before 1 February, when new channels will need [8,000 hours](https://vidiq.com/blog/post/youtube-partner-program-changes-2027/).
 
-Starting titles, not tested: "I Simulated a Planet With a 1,000-Hour Day", "I Simulated a Planet at Half Gravity for 4 Billion Years", "I Took Every Predator Off a Planet for 1 Billion Years", "I Simulated an Earth Where the Continents Never Moved".
+Starting ideas, not tested: a planet with a 1,000-hour day, a planet at half gravity, a planet with no predators, and an Earth where the continents never moved. The titles should not all follow one pattern, because YouTube refuses ads to channels that look made from a template.
 
 ## How sure I am
 
-I'm confident in the counts: 92 random entries checked against the saved pages all matched. I'm fairly confident that simulations are the best of these styles today. I'm least sure of the odds. Search mostly shows channels that already have viewers, so real success rates are lower than in the table, and my 1 in 5 allows for that. YouTube also rounds ages, so "two weeks ago" can mean up to 20 days. I could read YouTube's own rules only through search results.
+I'm confident in the counts: 92 random entries checked against the saved pages all matched. I'm fairly confident that simulations are the best of these styles today. I'm least sure of the odds. Search mostly shows channels that already have viewers, so real success rates are lower than in the table, and my 1 in 5 allows for that. YouTube also rounds ages, so "two weeks ago" can mean up to 20 days. I have since read YouTube's rules on its own Help pages; the [policy check](<Simulation niche policy check.md>) has the result.
 
 *Counted on 22 December 2026. The tables and notes for every style are in `research_notes/Best faceless niche for 14 days/`.*

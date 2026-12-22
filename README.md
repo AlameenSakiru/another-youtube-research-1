@@ -1,6 +1,6 @@
 # How Earth Runs
 
-> **Update, 22 December 2026:** a later count of 399 new channels found a stronger faceless niche than the one chosen here. Read [Best faceless niche for 14 days](<reports/Best faceless niche for 14 days.md>) first.
+> **Update, 22 December 2026:** a later count of 399 new channels found a stronger faceless niche than the one chosen here. Read [Best faceless niche for 14 days](<reports/Best faceless niche for 14 days.md>) first. The [policy check](<reports/Simulation niche policy check.md>) shows how that niche fits YouTube's rules.
 
 A YouTube channel, ready to launch: three finished films, three Shorts, the channel's look, and a plan for the first two weeks.
 
