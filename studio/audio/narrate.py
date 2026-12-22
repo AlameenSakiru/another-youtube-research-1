@@ -23,6 +23,27 @@ CACHE = ROOT / "build" / "_voicecache"
 TOKEN = re.compile(r"\{([a-z0-9_]+)\}|\[([^|\]]+)\|([^\]]+)\]([^\s\w{\[]*)|([^\s{\[]+)", re.I)
 
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def two(n):
+    return ONES[n] if n < 20 else TENS[n // 10] + ("-" + ONES[n % 10] if n % 10 else "")
+
+
+def say_year(word):
+    """A bare year is said the way people say it: 1929 -> nineteen twenty-nine, 2024 -> twenty twenty-four."""
+    m = re.fullmatch(r"(\W*)(1[1-9]\d\d|20\d\d)((?:'s)?\W*)", word)
+    if not m:
+        return word
+    a, b = divmod(int(m.group(2)), 100)
+    if a == 20 and b < 10:
+        y = "two thousand" + (f" and {ONES[b]}" if b else "")
+    else:
+        y = two(a) + (" hundred" if b == 0 else f" oh {ONES[b]}" if b < 10 else f" {two(b)}")
+    return m.group(1) + y + m.group(3)
+
+
 def parse(text):
     """Script line -> what the voice says, plus the words shown in captions.
 
@@ -34,7 +55,7 @@ def parse(text):
         if m.group(1):
             marks[m.group(1)] = len(tokens)
             continue
-        shown, said = (m.group(2) + m.group(4), m.group(3) + m.group(4)) if m.group(2) else (m.group(5), m.group(5))
+        shown, said = (m.group(2) + m.group(4), m.group(3) + m.group(4)) if m.group(2) else (m.group(5), say_year(m.group(5)))
         spoken.append(said)
         tokens.append({"w": shown, "said": said})
     return " ".join(spoken), tokens, marks
@@ -132,8 +153,12 @@ class Aligner:
         self.tok = Tokenizer()
 
     def known(self, w):
+        if w[0].isdigit():                          # numbers: use the pronunciation the voice itself uses, e.g. 2024 -> twenty twenty-four
+            w, say = "num" + re.sub(r"\D", "x", w), w
+        else:
+            say = w
         if self.d.lookup_word(w) is None:
-            ipa, out, i = self.tok.phonemize(w, "en-us"), [], 0
+            ipa, out, i = self.tok.phonemize(say, "en-us"), [], 0
             while i < len(ipa):
                 hit = ipa[i:i + 2] if ipa[i:i + 2] in IPA else ipa[i]
                 if hit in IPA: out.append(IPA[hit])
@@ -142,7 +167,7 @@ class Aligner:
         return w
 
     def __call__(self, a, tokens):
-        pieces = [re.findall(r"[a-z]+(?:'[a-z]+)?", t["said"].lower().replace("\u2019", "'")) for t in tokens]
+        pieces = [re.findall(r"[a-z]+(?:'[a-z]+)?|\d+(?:[.,:]\d+)*", t["said"].lower().replace("\u2019", "'")) for t in tokens]
         flat = [self.known(w) for ws in pieces for w in ws]
         pcm = resample_poly(a, 1, 3); pcm = (np.clip(pcm / (np.max(np.abs(pcm)) + 1e-9) * .8, -1, 1) * 32767).astype(np.int16).tobytes()
         self.d.set_align_text(" ".join(flat)); self.d.start_utt(); self.d.process_raw(pcm, full_utt=True); self.d.end_utt()
