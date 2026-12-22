@@ -1,5 +1,7 @@
 # How Earth Runs
 
+> **Update, 22 December 2026:** a later count of 399 new channels found a stronger faceless niche than the one chosen here. Read [Best faceless niche for 14 days](<reports/Best faceless niche for 14 days.md>) first.
+
 A YouTube channel, ready to launch: three finished films, three Shorts, the channel's look, and a plan for the first two weeks.
 
 **Start with the [launch tracker](https://claude.ai/artifact/WR1mUVn3GBv5RLrtBLpot9).** It shows what to do each day and has a copy button for every title, description and tag.
