@@ -16,6 +16,9 @@ studio/data/atlantic.json
 studio/data/tonga.*
 studio/data/redsea.*
 studio/data/baltic.*
+studio/data/sahara*
+studio/data/chad*
+studio/data/mars*.jpg
 
 # large master copies; the version under 100 MB is kept
 videos/*/video-hq.mp4

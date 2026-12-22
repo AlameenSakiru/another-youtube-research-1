@@ -11,7 +11,7 @@ const nm = (...p) => path.join(ROOT, 'node_modules', ...p)
 
 // ---------- fonts (all SIL Open Font License) ----------
 const FONTS = [['Archivo', 'archivo', [400, 500, 600, 700, 800, 900]], ['Archivo Black', 'archivo-black', [400]], ['Anton', 'anton', [400]],
-  ['Inter', 'inter', [400, 500, 600, 700, 800]], ['Instrument Serif', 'instrument-serif', [400]], ['JetBrains Mono', 'jetbrains-mono', [400, 600, 700]]]
+  ['Inter', 'inter', [400, 500, 600, 700, 800]], ['Instrument Serif', 'instrument-serif', [400]], ['JetBrains Mono', 'jetbrains-mono', [400, 600, 700]], ['Bricolage Grotesque', 'bricolage-grotesque', [400, 600, 700, 800]]]
 for (const [fam, dir, weights] of FONTS) for (const w of weights) for (const set of ['latin', 'latin-ext']) {
   const f = nm('@fontsource', dir, 'files', `${dir}-${set}-${w}-normal.woff2`)
   if (existsSync(f)) GlobalFonts.registerFromPath(f, set === 'latin' ? fam : fam + ' Ext')
@@ -42,7 +42,7 @@ export class Clock {
   /** Seconds (from scene start) when a {marker}, line number or raw time happens */
   at(ref) {
     if (typeof ref === 'number') return ref
-    let off = 0, m = /^(.*?)([+-][\d.]+)$/.exec(ref); if (m) { ref = m[1]; off = +m[2] }
+    let off = 0, m; while ((m = /^(.+?)([+-][\d.]+)$/.exec(ref))) { ref = m[1]; off += +m[2] }
     if (ref === 'end') return this.dur + off
     if (/^line\d+$/.test(ref)) return this.scene.lines[+ref.slice(4)].s - this.scene.s + off
     if (/^endline\d+$/.test(ref)) return this.scene.lines[+ref.slice(7)].e - this.scene.s + off

@@ -10,3 +10,6 @@ world world "" & world world_paper paper & world world_night night & world world
 [ -s data/atlantic.elev ] || node data/terrain.mjs atlantic -78 33 0 48 7 3d floor iso500
 region() { [ -s "data/$1.jpg" ] || node data/terrain.mjs "$@"; }
 region tonga 175.5 -23.5 189 -15.5 8 floor & region redsea 24 6 66 36 6 floor & region baltic 4 52.5 34 67 6 floor & wait
+region sahara -19 3 41 38.5 6 3d & region chad 7.5 6.5 26 23 8 3d & wait
+[ -s data/sahara_green.jpg ] || node data/greensahara.mjs
+[ -s data/mars.jpg ] || node data/mars.mjs

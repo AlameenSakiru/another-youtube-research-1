@@ -84,8 +84,8 @@ export function profile(c, k, P, { at = 0, d = 2.6, x = 150, y = 860, w = 1620, 
   return { X, Y, at: i => P.h[i] }
 }
 /** Countries drawn at true relative size (equal-area), so nothing is stretched by the map projection */
-export function trueSize(c, feats, { cx = 960, cy = 560, pxPer1000km = 180, a = 1, fill = PAL.sun, stroke = '#fff', rot = 0 } = {}) {
-  for (const f of arr(feats)) { const ce = geoCentroid(f.geometry), pr = geoAzimuthalEqualArea().rotate([-ce[0], -ce[1], rot]).scale(pxPer1000km * 6.371).translate([cx, cy]).precision(.2); c.save(); c.globalAlpha *= a; c.beginPath(); geoPath(pr, c)(f.geometry); if (fill) { c.fillStyle = fill; c.fill() } c.strokeStyle = stroke; c.lineWidth = 3; c.lineJoin = 'round'; c.stroke(); c.restore() }
+export function trueSize(c, feats, { cx = 960, cy = 560, pxPer1000km = 180, a = 1, fill = PAL.sun, stroke = '#fff', rot = 0, lw = 3 } = {}) {
+  for (const f of arr(feats)) { const ce = geoCentroid(f.geometry), pr = geoAzimuthalEqualArea().rotate([-ce[0], -ce[1], rot]).scale(pxPer1000km * 6.371).translate([cx, cy]).precision(.2); c.save(); c.globalAlpha *= a; c.beginPath(); geoPath(pr, c)(f.geometry); if (fill) { c.fillStyle = fill; c.fill() } c.strokeStyle = stroke; c.lineWidth = lw; c.lineJoin = 'round'; c.stroke(); c.restore() }
 }
 export function timeline(c, k, items, { x = 170, y = 620, w = 1580, from, to, at = 0, size = 34, ticks = [], color = PAL.sun } = {}) {
   const X = v => x + (v - from) / (to - from) * w; drawLine(c, [[x, y], [x + w, y]], on(k, at, 1.1, 'io'), { color: 'rgba(255,255,255,.5)', w: 6 }); ticks.forEach(t => text(c, String(t), X(t), y + 58, { size: 28, weight: 600, align: 'center', color: PAL.mute, a: on(k, at, 1) }))

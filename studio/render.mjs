@@ -45,7 +45,7 @@ const off = createCanvas(OW, OH), oc = off.getContext('2d')
 export function frame(c, T) {
   T = Math.min(T, TOTAL - 1e-4); let i = tl.scenes.findIndex(s => T < s.e); if (i < 0) i = tl.scenes.length - 1
   const s = tl.scenes[i], def = ep.scenes[i], d = def.enterDur ?? .5, kind = i === 0 ? 'cut' : def.enter || 'fade', p = inv(s.s, s.s + d, T)
-  c.setTransform(scale, 0, 0, scale, 0, 0); c.globalAlpha = 1
+  c.setTransform(scale, 0, 0, scale, 0, 0); c.globalAlpha = 1; c.fillStyle = '#000'; c.fillRect(0, 0, W, H) // every frame starts empty, so it depends on nothing but the time
   if (kind === 'cut' || p >= 1) drawScene(c, i, T)
   else {
     drawScene(c, i - 1, T); oc.setTransform(scale, 0, 0, scale, 0, 0); oc.clearRect(0, 0, W, H); drawScene(oc, i, T)
@@ -118,6 +118,6 @@ if (!partial && !opt.draft) {
   run('ffmpeg', [...base, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(ep.crf || 21), ...tags, '-c:a', 'copy', hq])
   if (statSync(hq).size <= LIMIT) { run('cp', [hq, small]); rmSync(hq) } else {
     const vb = Math.floor((LIMIT * 8 / TOTAL - 165000) / 1000), log = path.join(build, 'pass'), v = ['-vf', 'hqdn3d=1.2:1.2:4:4', '-c:v', 'libx264', '-preset', 'slow', '-b:v', `${vb}k`, '-maxrate', `${vb * 4}k`, '-bufsize', `${vb * 8}k`, '-passlogfile', log, ...tags]
-    run('ffmpeg', [...base, ...v, '-pass', '1', '-an', '-f', 'null', '-']); run('ffmpeg', [...base, ...v, '-pass', '2', '-c:a', 'aac', '-b:a', '160k', small]) }
+    run('ffmpeg', [...base, ...v, '-pass', '1', '-an', '-f', 'null', '-']); run('ffmpeg', [...base, ...v, '-pass', '2', '-af', 'alimiter=limit=0.7:level=false:attack=2:release=40', '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', small]) }
   for (const f of [hq, small]) if (existsSync(f)) console.log(`${path.relative(process.cwd(), f)}  ${(statSync(f).size / MB).toFixed(1)} MB`); console.log(`encoded in ${Math.round((Date.now() - t1) / 1000)}s`)
 }
