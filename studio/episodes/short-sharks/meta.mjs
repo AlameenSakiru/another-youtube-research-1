@@ -1,0 +1,12 @@
+export default {
+  titles: ['Sharks Don\'t Break the Internet. This Does.', 'What Breaks the Internet 4 Times a Week'],
+  intro: `Something breaks an undersea internet cable nearly four times a week. Everyone blames sharks. The people who look after the cables checked, and it's us.
+
+The full film follows one text message across the floor of the Atlantic.`,
+  about: 'Animation made with our own code. The narrator is a synthetic voice.',
+  sources: [['Sharks and cable faults, International Cable Protection Committee', 'https://iscpc.org/documents/?id=1959'], ['Causes of breaks, TeleGeography', 'https://resources.telegeography.com/what-to-know-about-submarine-cable-breaks'], ['How repairs work, KIS-ORCA', 'https://kis-orca.org/subsea-cables/maintenance-repair-operations/']],
+  credits: 'Terrain: ETOPO1 (U.S. National Oceanic and Atmospheric Administration); GMTED2010 and SRTM courtesy of the U.S. Geological Survey, via AWS Terrain Tiles.',
+  hashtags: '#internet #ocean #engineering', tags: ['undersea cables', 'submarine cable', 'how the internet works', 'sharks internet cable', 'cable repair ship', 'how earth runs'],
+  pinned: 'Be honest: did you think it was sharks? The whole journey, with the 13-hour earthquake that cut 12 cables, is in the full film.',
+  settings: ['Publish the day after film one.', 'Related video: choose "We Drained the Atlantic and Followed One Message Across". This is the link viewers can tap.', 'Category: Education. Language: English. Not made for kids.', 'Captions are already in the picture.'],
+}
