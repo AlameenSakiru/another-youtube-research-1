@@ -40,7 +40,7 @@ On new channels, a planet video typically got **17,000 views**, against 8,200 fo
 
 Three of the eight new planet channels reached the full goal, and seven passed 60,000 views. **The typical one had 722 subscribers and 154,000 views after two to three weeks.** So the watch hours are usually covered, and the subscribers are the hard half: about 70% of the way there.
 
-Two gaps are still open. I found no planet simulations with rules like a 1,000-hour day, half gravity, no predators, or continents that never move. I also found none in Spanish, Portuguese, French or German.
+Two gaps are still open. I found no planet simulations with rules like a 1,000-hour day, half gravity, no predators, or continents that never move. I also found none in Spanish, Portuguese, French or German. The [story bank](<Planet story bank.md>) lists 63 unused stories.
 
 ## What can go wrong
 
