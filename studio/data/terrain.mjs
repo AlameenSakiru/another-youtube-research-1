@@ -16,11 +16,20 @@ const x0 = Math.floor(mx(+w) * N), x1 = Math.floor(mx(+e) * N - 1e-9), y0 = Math
 if (W * H > 90e6) { console.error(`Too large (${W}x${H}). Use a lower zoom or a smaller area.`); process.exit(1) }
 const cache = path.join(ROOT, 'build', '_tiles'); mkdirSync(cache, { recursive: true })
 const el = new Float32Array(W * H), jobs = []; for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) jobs.push([tx, ty])
+const heights = {} // decoded source tiles
+function raw(zz, X, Y) { // one source tile, as metres
+  return heights[`${zz}_${X}_${Y}`] ??= (async () => { const f = path.join(cache, `${zz}_${X}_${Y}.png`)
+    if (!existsSync(f)) for (let k = 0; ; k++) { try { const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${zz}/${X}/${Y}.png`); if (!r.ok) throw new Error(r.status); writeFileSync(f, Buffer.from(await r.arrayBuffer())); break } catch (er) { if (k > 3) throw er; await new Promise(r => setTimeout(r, 700 * (k + 1))) } }
+    const im = await loadImage(f), c = createCanvas(T, T), q = c.getContext('2d'); q.drawImage(im, 0, 0); const d = q.getImageData(0, 0, T, T).data, h = new Float32Array(T * T); for (let i = 0; i < h.length; i++) h[i] = d[i * 4] * 256 + d[i * 4 + 1] + d[i * 4 + 2] / 256 - 32768; return h })()
+}
+// From zoom 8 up, the source is shifted sideways in the columns that touch 180 degrees. Those are rebuilt from zoom 7, which is intact.
+const broken = X => z > 7 && (X < 2 ** (z - 8) || X >= N - 2 ** (z - 8)), cubic = (a, b, c, d, t) => b + .5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)))
 async function tile([tx, ty]) {
-  const X = ((tx % N) + N) % N, f = path.join(cache, `${z}_${X}_${ty}.png`)
-  if (!existsSync(f)) for (let k = 0; ; k++) { try { const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${X}/${ty}.png`); if (!r.ok) throw new Error(r.status); writeFileSync(f, Buffer.from(await r.arrayBuffer())); break } catch (er) { if (k > 3) throw er; await new Promise(r => setTimeout(r, 700 * (k + 1))) } }
-  const im = await loadImage(f), c = createCanvas(T, T), q = c.getContext('2d'); q.drawImage(im, 0, 0); const d = q.getImageData(0, 0, T, T).data, ox = (tx - x0) * T, oy = (ty - y0) * T
-  for (let j = 0; j < T; j++) for (let i = 0; i < T; i++) { const k = (j * T + i) * 4; el[(oy + j) * W + ox + i] = d[k] * 256 + d[k + 1] + d[k + 2] / 256 - 32768 }
+  const X = ((tx % N) + N) % N, ox = (tx - x0) * T, oy = (ty - y0) * T
+  if (!broken(X)) { const h = await raw(z, X, ty); for (let j = 0; j < T; j++) el.set(h.subarray(j * T, j * T + T), (oy + j) * W + ox); return }
+  const k = 2 ** (z - 7), px = Math.floor(tx / k), py = Math.floor(ty / k), P = {}; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) P[`${px + a}_${py + b}`] = await raw(7, ((px + a) % 128 + 128) % 128, py + b)
+  const at = (gx, gy) => P[`${Math.floor(gx / T)}_${Math.floor(gy / T)}`][(gy - Math.floor(gy / T) * T) * T + gx - Math.floor(gx / T) * T]
+  for (let j = 0; j < T; j++) for (let i = 0; i < T; i++) { const gx = (tx * T + i + .5) / k - .5, gy = (ty * T + j + .5) / k - .5, u = Math.floor(gx), v = Math.floor(gy), r = [-1, 0, 1, 2].map(n => cubic(at(u - 1, v + n), at(u, v + n), at(u + 1, v + n), at(u + 2, v + n), gx - u)); el[(oy + j) * W + ox + i] = cubic(...r, gy - v) }
 }
 await Promise.all(Array.from({ length: 12 }, async () => { while (jobs.length) await tile(jobs.pop()) }))
 // land mask from the same coastlines the map shapes use, so edges line up exactly
