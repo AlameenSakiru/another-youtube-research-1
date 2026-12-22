@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Earth Runs launch tracker</title>
+<meta name="claude:search" content="A launch tracker for the YouTube channel How Earth Runs, from 22 December to 31 January. Shows what to do each day on a two-week calendar with the films' thumbnails, keeps a daily log of subscribers and watch hours with charts against YouTube's earning thresholds, and gives each film a verdict from its click rate and retention. Yellow, black and white. Also called a content calendar, a channel dashboard or a launch checklist.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0b1220,#f6f1e7);--soft:light-dark(#4c5566,#aab6c6);--line:light-dark(#d9dce2,#2a3750);--panel:light-dark(#f6f1e7,#141f33);--field:light-dark(#ffcf3f,#ffcf3f);--onfield:#0b1220;--card:light-dark(#ffffff,#0b1220);--good:light-dark(#0b6b45,#5fd6a2);--act:light-dark(#b3261e,#ff9a8c);--mark:light-dark(#0b1220,#ffcf3f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1{font-size:20px;font-weight:800;line-height:1.2}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:900;line-height:1.05;letter-spacing:-.015em}
+h3{font-size:18px;font-weight:800;line-height:1.25}
+h2+p{margin-top:8px;color:var(--soft);max-width:66ch}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+button.quiet{background:transparent;color:var(--ink);text-decoration:underline;padding:0 10px;font-weight:600}
+input[type=number],input[type=date]{width:100%;min-height:44px;padding:0 12px;border:1.5px solid var(--soft);border-radius:8px;background:var(--card);font-size:16px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600}label input{margin-top:4px;font-weight:500}
+input[type=checkbox]{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2.5px solid currentColor;border-radius:6px;cursor:pointer;display:grid;place-items:center}
+input[type=checkbox]:checked{background:currentColor}
+input[type=checkbox]:checked::after{content:"";width:12px;height:6px;margin-top:-3px;border:solid var(--tick,#ffcf3f);border-width:0 0 3px 3px;rotate:-45deg}
+
+/* top: today */
+#top{background:var(--field);color:var(--onfield)}
+#top :focus-visible{outline-color:#0b1220}
+.now{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:18px;align-items:start}
+.day{font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.02;letter-spacing:-.02em}
+.day small{display:block;font-size:17px;font-weight:700;letter-spacing:0;margin-bottom:6px}
+.jobs{margin-top:20px;display:grid;gap:16px}
+.jobs li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px}
+.jobs b{display:block;font-size:19px;line-height:1.3}.jobs label{cursor:pointer;font-weight:500;font-size:16px}
+.jobs .done b{text-decoration:line-through;text-decoration-thickness:2px}
+.late{margin-top:22px;padding-top:16px;border-top:2px solid #0b1220}
+.late .jobs{margin-top:12px}
+.meter+.meter{margin-top:26px}
+.meter .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.meter .num{font-size:clamp(40px,5vw,56px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.meter .of{font-weight:700}
+.bar{position:relative;height:22px;margin-top:10px;border:2.5px solid #0b1220;border-radius:6px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:#0b1220;min-width:0}
+.bar u{position:absolute;inset-block:0;width:2.5px;background:#0b1220}
+.meter p{margin-top:8px;font-size:15px;font-weight:500}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:24px}
+.cell{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;min-height:158px;padding:10px;text-align:left;background:var(--panel);color:var(--ink);border-radius:8px;font-weight:500;line-height:1.3}
+.cell .d{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.cell .d span{color:var(--soft);font-weight:500}
+.cell img{width:100%;border-radius:5px;display:block;aspect-ratio:16/9;object-fit:cover}
+.cell .j{font-size:14px;display:grid;grid-template-columns:12px minmax(0,1fr);gap:7px}
+.cell .j::before{content:"";width:10px;height:10px;margin-top:4px;border:2px solid var(--ink);border-radius:3px}
+.cell .j.done{color:var(--soft)}.cell .j.done::before{background:var(--ink)}
+.cell .j.pub{font-weight:800}
+.cell[aria-current=date]{box-shadow:inset 0 0 0 3px var(--mark)}
+.cell[aria-pressed=true]{background:var(--field);color:#0b1220}
+.cell[aria-pressed=true] .d span,.cell[aria-pressed=true] .j.done{color:#0b1220}.cell[aria-pressed=true] .j::before{border-color:#0b1220}.cell[aria-pressed=true] .j.done::before{background:#0b1220}
+.next{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 32px}
+.next li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1.5px solid var(--line)}
+.next time{font-weight:800}
+.next .key{font-weight:700}
+
+/* log */
+#log{background:var(--panel)}
+.logform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:14px;align-items:end;margin-top:24px}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.chart{background:var(--card);border-radius:10px;padding:18px;position:relative}
+.chart svg{display:block;width:100%;height:270px;margin-top:8px;touch-action:pan-y}
+.chart p{color:var(--soft);font-size:15px;margin-top:2px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding:6px 10px;border-radius:6px;white-space:nowrap;translate:-50% -100%;visibility:hidden}
+details{margin-top:18px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}summary::before{content:"+";font-weight:900;font-size:20px;width:16px}details[open] summary::before{content:"\2212"}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:8px 12px 8px 0;border-top:1.5px solid var(--line)}th:first-child,td:first-child{text-align:left}thead th{border:0;font-size:14px}
+#said{min-height:24px;margin-top:10px;font-weight:600}
+
+/* films */
+.film{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:clamp(16px,2.6vw,32px);padding:24px 0;border-top:1.5px solid var(--line)}
+.film:first-child{margin-top:24px}#later .film:first-child{margin-top:8px}
+.film .pic{aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--panel);display:grid;place-items:center;color:var(--soft);font-weight:700}
+.film img{width:100%;height:100%;object-fit:cover;display:block}
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px;align-items:end}
+.verdict{display:flex;gap:10px;margin-top:14px;max-width:75ch}
+.verdict::before{content:"";flex:none;width:14px;height:14px;margin-top:5px;border-radius:50%;background:var(--soft)}
+.verdict.good::before{background:var(--good);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}.verdict.act::before{background:var(--act);border-radius:0;rotate:45deg;scale:.85}
+.film .meta{color:var(--soft);font-size:15px;margin-top:2px}
+
+/* rules */
+#rules{background:var(--field);color:#0b1220}
+#rules h2+p{color:#0b1220}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 40px;margin-top:28px}
+.facts li{border-top:3px solid #0b1220;padding-top:12px}
+.facts b{display:block;font-size:20px;line-height:1.2;margin-bottom:6px;font-weight:900}
+@media(max-width:1080px){.cal{grid-template-columns:repeat(4,minmax(0,1fr))}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.logform{grid-template-columns:repeat(2,minmax(0,1fr))}.logform button{grid-column:1/-1}}
+@media(max-width:760px){.now,.charts{grid-template-columns:minmax(0,1fr)}.cal{grid-template-columns:minmax(0,1fr)}.cell{min-height:0;display:grid;grid-template-columns:86px minmax(0,1fr);column-gap:12px;row-gap:4px;padding:12px}.cell .d{display:block;grid-row:1/span 4}.cell .d span{display:block}.cell .j{grid-column:2}.cell img{grid-column:2;max-width:210px}.film{grid-template-columns:minmax(0,1fr)}.film .pic{max-width:300px}}
+@media(max-width:420px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s}}
+</style>
+</head>
+<body>
+<header class="band" id="top">
+  <h1>How Earth Runs launch tracker</h1>
+  <div class="now">
+    <section aria-live="polite">
+      <p class="day" id="dayname"></p>
+      <ul class="jobs" id="jobs"></ul>
+      <div class="late" id="late" hidden><h3>Still open from earlier</h3><ul class="jobs" id="latejobs"></ul></div>
+    </section>
+    <section>
+      <div class="meter"><div class="top"><span class="num" id="subsnum">0</span><span class="of">of 1,000 subscribers</span></div><div class="bar"><i id="subsbar" style="width:0"></i><u style="left:50%"></u></div><p id="subsnote"></p></div>
+      <div class="meter"><div class="top"><span class="num" id="hoursnum">0</span><span class="of" id="hoursof">of 4,000 watch hours</span></div><div class="bar"><i id="hoursbar" style="width:0"></i><u id="hoursnotch" style="left:75%"></u></div><p id="hoursnote"></p></div>
+    </section>
+  </div>
+</header>
+
+<main>
+<section class="band" id="plan">
+  <h2>The first two weeks</h2>
+  <p>Pick a day to see its jobs at the top. Three films are finished, so the early dates are only uploading.</p>
+  <div class="cal" id="cal"></div>
+  <ul class="next" id="next"></ul>
+</section>
+
+<section class="band" id="log">
+  <h2>Log your numbers once a day</h2>
+  <p>In YouTube Studio, <b>Earn</b> shows subscribers and public watch hours, and <b>Analytics</b> shows views. The watch-hour counter can run a few days behind.</p>
+  <form class="logform" id="logform">
+    <label>Date<input type="date" id="ldate" min="2026-12-22" required></label>
+    <label>Subscribers<input type="number" id="lsubs" min="0" step="1" inputmode="numeric" required></label>
+    <label>Watch hours<input type="number" id="lhours" min="0" step="any" inputmode="decimal" required></label>
+    <label>Total views<input type="number" id="lviews" min="0" step="1" inputmode="numeric" required></label>
+    <button id="lsave">Save this day</button>
+  </form>
+  <p id="said" role="status"></p>
+  <div class="charts">
+    <figure class="chart"><h3>Subscribers</h3><p id="csubsnote"></p><svg id="csubs" role="img" aria-label="Subscribers by day against the 500 and 1,000 goals"></svg><div class="tip"></div></figure>
+    <figure class="chart"><h3>Watch hours</h3><p id="choursnote"></p><svg id="chours" role="img" aria-label="Watch hours by day against the 3,000 and 4,000 hour goals"></svg><div class="tip"></div></figure>
+  </div>
+  <details><summary>Every day you've logged</summary><div class="scroll"><table><thead><tr><th>Date</th><th>Subscribers</th><th>Watch hours</th><th>Views</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></details>
+</section>
+
+<section class="band" id="films">
+  <h2>What each film is telling you</h2>
+  <p>Fill these in on the third day after publishing. The verdict updates as you type.</p>
+  <div id="filmlist"></div>
+  <details id="later"><summary>Films that aren't out yet</summary><div id="laterlist"></div></details>
+</section>
+</main>
+
+<footer class="band" id="rules">
+  <h2>The rules behind this plan</h2>
+  <p>Reaching 1,000 subscribers by 5 January is about a 1 in 100 chance for a new channel that keeps uploading, and about 3 in 100 by 31 January. Those are estimates, not promises.</p>
+  <ul class="facts" id="facts"></ul>
+</footer>
+
+<script type="module">
+{
+const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), n = v => Number(v).toLocaleString('en-GB', { maximumFractionDigits: 0 })
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, date = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d) }
+const say = (s, o) => date(s).toLocaleDateString('en-GB', o), days = (a, b) => Math.round((date(b) - date(a)) / 864e5), today = () => iso(new Date())
+const START = '2026-12-22', END14 = '2027-01-05', LAST = '2027-01-31'
+
+const FILMS = [
+  { id: 'f1', t: 'We Drained the Atlantic and Followed One Message Across', d: '2026-12-22', img: 'img/f1.jpg', alt: 'thumbnail-b-message' },
+  { id: 'f2', t: 'It Won\'t Be 2027 Everywhere. Here\'s Where the Year Really Starts', d: '2026-12-26', img: 'img/f2.jpg', alt: 'thumbnail-b-two-years' },
+  { id: 'f3', t: 'Earth Is Closest to the Sun in January. So Why Is It So Cold?', d: '2026-12-31', img: 'img/f3.jpg', alt: 'thumbnail-b-windscreen' },
+  { id: 'f4', t: 'Islands That Didn\'t Exist 100 Years Ago', d: '2027-01-03' },
+  { id: 'f5', t: 'What Are Those Giant Concrete Shapes on the Coast Really For?', d: '2027-01-05' },
+  { id: 'f6', t: 'Your Phone Can\'t Feel Your Finger. Here\'s What It Senses.', d: '2027-01-08' },
+  { id: 'f7', t: 'Why Is Europe So Much Warmer Than Canada?', d: '2027-01-11' },
+  { id: 'f8', t: 'Rivers That Break the Rules of Geography', d: '2027-01-14' },
+]
+/* day -> jobs: [id, short label, what to do, film whose picture to show] */
+const PLAN = {
+  '2026-12-22': [['setup', 'Set up the channel', 'About 40 minutes with channel/setup.md. Start the ID check today: it usually takes a day, and you can\'t apply to earn without it.'], ['f1', 'Publish film 1', 'Upload videos/ocean-cable/video-hq.mp4 and paste the text from upload.md. You only need the phone check for this, not the ID check.', 'f1']],
+  '2026-12-23': [['s1', 'Short: sharks', 'Upload videos/short-sharks/video.mp4 and set its Related video to film 1.'], ['voice', 'Choose the voice', 'Open videos/closest-sun/record-your-voice.html in Chrome and read ten lines. Your own voice is the safest choice for YouTube\'s review, and the film re-times itself to it.']],
+  '2026-12-24': [['c1', 'Judge film 1', 'Enter its numbers under "What each film is telling you". If the click rate is low, change the thumbnail today.'], ['m4', 'Start film 4', 'Ask Claude to build "Islands That Didn\'t Exist 100 Years Ago". It\'s due on 3 January.']],
+  '2026-12-25': [['r1', 'Answer comments', 'Nothing to publish. Reply to every comment, however short.']],
+  '2026-12-26': [['f2', 'Publish film 2', 'Upload videos/new-year-line. It needs a few days to find its audience before New Year\'s Eve.', 'f2']],
+  '2026-12-27': [['e1', 'Make a portfolio page', 'Put your three films on one free page and offer animated explainers. Freelancers ask $500 to $1,500 for a finished 10 to 20 minute video. This is the only realistic income this month.']],
+  '2026-12-28': [['s2', 'Short: Samoa', 'Upload videos/short-samoa/video.mp4 and set its Related video to film 2.']],
+  '2026-12-29': [['c2', 'Judge film 2', 'Day three is the test. If the verdict says to follow up, ask Claude for that film today and let film 4 wait.'], ['e2', 'Message five clients', 'Pick small channels or companies whose videos you could improve. One film and one sentence each.']],
+  '2026-12-30': [['m4b', 'Check film 4', 'Watch it once from start to finish before it goes out. Fix anything that sounds wrong to you.']],
+  '2026-12-31': [['f3', 'Publish film 3', 'Upload videos/closest-sun. The closest pass is on 3 January, so it\'s news for three days.', 'f3']],
+  '2027-01-01': [['r2', 'Film 2\'s big day', 'Stay close to the comments. Answer quickly and pin the best question.']],
+  '2027-01-02': [['t2', 'Retitle film 2', 'Change it to "It Isn\'t 2027 Everywhere. Here\'s Where the Year Really Starts".'], ['s3', 'Short: green Sahara', 'Upload videos/short-sahara/video.mp4 and set its Related video to film 3.']],
+  '2027-01-03': [['f4', 'Publish film 4', 'Islands That Didn\'t Exist 100 Years Ago.'], ['c3', 'Judge film 3', 'Enter its day-three numbers below.']],
+  '2027-01-04': [['w2', 'Two-week review', 'Compare subscribers per 1,000 views for each film. The best one decides what films 6 to 8 should be about.']],
+  '2027-01-05': [['f5', 'Publish film 5', 'What Are Those Giant Concrete Shapes on the Coast Really For?']],
+  '2027-01-08': [['f6', 'Publish film 6', 'Your Phone Can\'t Feel Your Finger. Here\'s What It Senses.']],
+  '2027-01-11': [['f7', 'Publish film 7', 'Why Is Europe So Much Warmer Than Canada?']],
+  '2027-01-14': [['f8', 'Publish film 8, then pick a side', 'Rivers That Break the Rules of Geography. Then commit to the planet or to everyday physics, whichever earned more subscribers per 1,000 views.']],
+  '2027-01-17': [['g1', 'A film from the winning side', 'One every three days: 17, 20, 23, 26 and 29 January.']],
+  '2027-01-30': [['ap', 'Apply today at the latest', 'If you have 1,000 subscribers and 4,000 hours, apply before 1 February, when the bar becomes 8,000 hours.']],
+}
+const FACTS = [
+  ['500 opens the first door', 'With 500 subscribers, 3 uploads in 90 days and 3,000 watch hours (or 3 million Shorts views), viewers can pay you directly. <a href="https://www.youtube.com/creators/earn/youtube-partner-program/">YouTube\'s page</a>'],
+  ['1,000 turns on ads', 'You also need 4,000 public watch hours, or 10 million Shorts views in 90 days. From 1 February both double for new applicants. <a href="https://support.google.com/youtube/answer/12843009?hl=en">YouTube\'s notice</a>'],
+  ['Review takes about a month', 'A first rejection means waiting 30 days. Apply only when every public film is one you\'d be happy to have judged. <a href="https://support.google.com/youtube/answer/9235730?hl=en">Reapplying</a>'],
+  ['Sameness is the risk', 'Channels lose ads when their videos feel interchangeable. Give each film its own question, data and look. <a href="https://support.google.com/youtube/answer/1311392?hl=en">The policy</a>'],
+  ['Growth comes as a step', 'Most fast channels were flat until one film took off. A quiet first week isn\'t a failure.'],
+  ['Never buy views or subscribers', 'Sub-for-sub deals count too. It can close the channel. <a href="https://support.google.com/youtube/answer/3399767?hl=en">The policy</a>'],
+]
+
+let S = { log: {}, films: {}, ticks: {} }, sel = null, db = null, ready = false
+const jobsOf = d => PLAN[d] || []
+const li = (d, [id, label, what]) => `<li class="${S.ticks[id] ? 'done' : ''}"><input type="checkbox" id="k-${id}" data-k="${id}" ${S.ticks[id] ? 'checked' : ''}><label for="k-${id}"><b>${esc(label)}</b>${esc(what)}</label></li>`
+
+function drawTop() {
+  const t = today(), d = sel || (t < START ? START : t), dn = days(START, d) + 1, js = jobsOf(d)
+  $('dayname').innerHTML = `<small>${d === t ? 'Today' : d > t ? 'Coming up' : 'Earlier'}${dn >= 1 && dn <= 14 ? `, day ${dn}` : ''}</small>${esc(say(d, { weekday: 'long', day: 'numeric', month: 'long' }))}`
+  const nx = Object.keys(PLAN).sort().find(k => k > d)
+  $('jobs').innerHTML = js.length ? js.map(j => li(d, j)).join('') : `<li style="grid-template-columns:minmax(0,1fr)"><span><b>Nothing to publish</b>Answer comments and log your numbers.${nx ? ` Next: ${esc(jobsOf(nx)[0][1].toLowerCase())}, ${esc(say(nx, { day: 'numeric', month: 'long' }))}.` : ''}</span></li>`
+  const late = d === t ? Object.keys(PLAN).sort().filter(k => k < t).flatMap(k => jobsOf(k).filter(j => !S.ticks[j[0]]).map(j => [k, j])) : []
+  $('late').hidden = !late.length; $('latejobs').innerHTML = late.slice(0, 6).map(([k, j]) => li(k, j)).join('')
+  const L = entries(), z = L.at(-1), goal = t >= '2027-02-01' ? 8000 : 4000, subs = z ? +z.subs : 0, hrs = z ? +z.hours : 0
+  $('subsnum').textContent = n(subs); $('subsbar').style.width = Math.min(100, subs / 10) + '%'; $('hoursnum').textContent = n(hrs); $('hoursof').textContent = `of ${n(goal)} watch hours`; $('hoursbar').style.width = Math.min(100, hrs / goal * 100) + '%'; $('hoursnotch').style.left = 3000 / goal * 100 + '%'
+  const left = days(t, LAST), pace = speed(L, 'subs')
+  $('subsnote').textContent = subs >= 1000 ? 'You\'ve reached the subscriber goal.' : subs >= 500 ? 'Past 500. If you have 3,000 hours too, you can apply for the first step.' : pace > 0 ? `At this week\'s pace of ${pace < 10 ? pace.toFixed(1) : n(pace)} a day, 1,000 comes in ${n(Math.ceil((1000 - subs) / pace))} days.` : 'The line marks 500, where the first earning step opens.'
+  $('hoursnote').textContent = hrs >= goal ? 'You\'ve reached the watch-hour goal.' : left > 0 ? `${left} days until the bar doubles to 8,000 hours.` : left === 0 ? 'Last day before the bar doubles to 8,000 hours.' : 'The 8,000-hour bar now applies to new applicants.'
+}
+const entries = () => Object.values(S.log).filter(e => e && e.date).sort((a, b) => a.date < b.date ? -1 : 1)
+function speed(L, k) { if (L.length < 2) return 0; const z = L.at(-1), a = L.find(e => days(e.date, z.date) <= 7) || L.at(-2); const d = days(a.date, z.date); return d > 0 ? (z[k] - a[k]) / d : 0 }
+
+function drawCal() {
+  const t = today(), out = []; for (let i = 0; i < 14; i++) { const x = date(START); x.setDate(x.getDate() + i); const d = iso(x), js = jobsOf(d), f = js.map(j => FILMS.find(q => q.id === j[3])).find(Boolean)
+    out.push(`<button type="button" class="cell" id="day-${d}" data-d="${d}" aria-pressed="${d === (sel || (t < START ? START : t))}" ${d === t ? 'aria-current="date"' : ''}><div class="d">${esc(say(d, { weekday: 'short', day: 'numeric', month: 'short' }))}<span>Day ${i + 1}</span></div>${f ? `<img src="${f.img}" alt="">` : ''}${js.map(j => `<div class="j ${S.ticks[j[0]] ? 'done' : ''} ${/^f\d/.test(j[0]) ? 'pub' : ''}">${esc(j[1])}</div>`).join('')}</button>`) }
+  $('cal').innerHTML = out.join('')
+  $('next').innerHTML = Object.keys(PLAN).filter(d => d >= END14).map(d => `<li><time datetime="${d}">${esc(say(d, { day: 'numeric', month: 'short' }))}</time><div class="${d === '2027-01-30' ? 'key' : ''}">${jobsOf(d).map(j => esc(j[2])).join(' ')}</div></li>`).join('')
+}
+
+function chart(id, key, goals, unit) {
+  const svg = $(id), W = svg.clientWidth || 500, H = 270, L = [{ date: START, [key]: 0, zero: 1 }, ...entries().filter(e => e.date >= START)].filter((e, i, a) => !(e.zero && a[1]?.date === START)), m = { l: 8, r: 14, t: 14, b: 44 }
+  const lastDay = L.at(-1).date > LAST ? L.at(-1).date : LAST, span = days(START, lastDay), top = Math.max(goals.at(-1), ...L.map(e => +e[key])) * 1.08, X = d => m.l + days(START, d) / span * (W - m.l - m.r), Y = v => H - m.b - v / top * (H - m.t - m.b)
+  let s = `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--soft)"/>`
+  goals.forEach(g => { s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--line)" stroke-width="1.5"/><text x="${W - m.r}" y="${Y(g) + 18}" text-anchor="end" font-size="14" fill="var(--soft)">${n(g)}</text>` })
+  for (const [d, tx, an] of [[START, '22 Dec', 'start'], [END14, '5 Jan', 'middle'], [LAST, '31 Jan', 'end']]) s += `<text x="${an === 'end' && lastDay === LAST ? W - m.r : X(d)}" y="${H - 6}" font-size="14" text-anchor="${an}" fill="var(--soft)">${tx}</text>`
+  FILMS.forEach((f, i) => { const q = S.films[f.id]?.pub || f.d; if (q >= START && q <= lastDay) s += `<path d="M${X(q)} ${Y(0) + 3}l5 9h-10z" fill="${q <= today() ? 'var(--mark)' : 'var(--line)'}"><title>Film ${i + 1}</title></path>` })
+  s += `<polyline points="${L.map(e => `${X(e.date)},${Y(+e[key])}`).join(' ')}" fill="none" stroke="var(--mark)" stroke-width="2.5" stroke-linejoin="round"/>`
+  const z = L.at(-1); s += `<circle cx="${X(z.date)}" cy="${Y(+z[key])}" r="5.5" fill="var(--mark)" stroke="var(--card)" stroke-width="2"/><line id="${id}x" y1="${m.t}" y2="${Y(0)}" stroke="var(--soft)" visibility="hidden"/>`
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s
+  $(id + 'note').textContent = L.length < 2 ? 'Triangles mark each film. Save a day to start the line.' : `${n(z[key])} on ${say(z.date, { day: 'numeric', month: 'long' })}. Triangles mark each film.`
+  const tip = svg.parentElement.querySelector('.tip'), x = $(id + 'x')
+  svg.onpointermove = e => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left, q = L.reduce((a, b) => Math.abs(X(b.date) - px) < Math.abs(X(a.date) - px) ? b : a); x.setAttribute('x1', X(q.date)); x.setAttribute('x2', X(q.date)); x.setAttribute('visibility', 'visible'); tip.textContent = `${say(q.date, { day: 'numeric', month: 'short' })}: ${n(q[key])} ${unit}`; tip.style.left = Math.min(W - 70, Math.max(90, X(q.date) + 18)) + 'px'; tip.style.top = svg.offsetTop + Y(+q[key]) - 12 + 'px'; tip.style.visibility = 'visible' }
+  svg.onpointerleave = () => { tip.style.visibility = 'hidden'; x.setAttribute('visibility', 'hidden') }
+}
+function drawLog() {
+  $('rows').innerHTML = entries().reverse().map(e => `<tr><td>${esc(say(e.date, { day: 'numeric', month: 'short' }))}</td><td>${n(e.subs)}</td><td>${n(e.hours)}</td><td>${n(e.views)}</td><td><button type="button" class="quiet" data-edit="${esc(e.date)}">Edit</button><button type="button" class="quiet" data-del="${esc(e.date)}">Delete</button></td></tr>`).join('') || '<tr><td colspan="5">Nothing yet.</td></tr>'
+  chart('csubs', 'subs', [500, 1000], 'subscribers'); chart('chours', 'hours', [3000, 4000], 'hours')
+}
+
+const NUMS = [['ctr', 'Click rate %'], ['ret', 'Watching at 0:30 %'], ['v1', 'Views, day 1'], ['v3', 'Views, day 3'], ['views', 'Views so far'], ['subs', 'Subs gained']]
+function verdict(f) {
+  const q = S.films[f.id] || {}, has = k => q[k] !== undefined && q[k] !== '' && q[k] !== null, v = +q.views || 0
+  if (!has('ctr') && !has('ret')) return ['', f.d > today() ? `Planned for ${say(f.d, { day: 'numeric', month: 'long' })}.` : 'Waiting for its numbers.']
+  const out = []
+  if (has('ctr') && +q.ctr < 2) out.push(`Few people click. Change the thumbnail${f.alt ? ` to ${f.alt}` : ''} first, and the title a day later if that doesn't help.`)
+  if (has('ret') && +q.ret < 50) out.push('Over half leave in the first 30 seconds. You can\'t fix that here, so open the next film with its most surprising picture.')
+  if (out.length) return ['act', out.join(' ')]
+  if (has('v1') && has('v3') && +q.v3 >= +q.v1 && has('ctr') && has('ret')) return ['good', 'All three tests pass. Make another film on this subject straight away.']
+  if (has('v1') && has('v3') && +q.v3 < +q.v1) return ['', 'Views are fading, though the film holds up. Leave it alone and move on to the next one.']
+  return ['', 'So far so good. Add the day 1 and day 3 views for a full verdict.']
+}
+const per = f => { const q = S.films[f.id] || {}; return +q.views > 0 && q.subs !== undefined && q.subs !== '' ? `${(q.subs / q.views * 1000).toFixed(1)} subscribers per 1,000 views` : '' }
+function drawFilms() {
+  const out = [[], []]; FILMS.forEach((f, i) => { const [k, tx] = verdict(f), q = S.films[f.id] || {}; out[+(!f.img && f.d > today() && !Object.keys(q).length)].push(`<article class="film" id="card-${f.id}"><div class="pic">${f.img ? `<img src="${f.img}" alt="Thumbnail of film ${i + 1}">` : `Film ${i + 1}`}</div><div><h3>${esc(f.t)}</h3><p class="meta"><span>Film ${i + 1}, ${esc(say(f.d, { day: 'numeric', month: 'long' }))}</span> <b id="per-${f.id}">${esc(per(f))}</b></p><div class="nums">${NUMS.map(([a, b]) => `<label>${b}<input type="number" min="0" step="any" inputmode="decimal" id="${f.id}-${a}" data-f="${f.id}" data-n="${a}" value="${esc(q[a] ?? '')}"></label>`).join('')}</div><p class="verdict ${k}" id="v-${f.id}">${esc(tx)}</p></div></article>`) }); $('filmlist').innerHTML = out[0].join(''); $('laterlist').innerHTML = out[1].join(''); $('later').hidden = !out[1].length
+}
+function patchFilms() { for (const f of FILMS) { const [k, tx] = verdict(f), v = $('v-' + f.id); v.className = 'verdict ' + k; v.textContent = tx; $('per-' + f.id).textContent = per(f); for (const [a] of NUMS) { const e = $(`${f.id}-${a}`), w = S.films[f.id]?.[a] ?? ''; if (document.activeElement !== e && !pending[f.id] && e.value !== String(w)) e.value = w } } }
+
+/* saving: the artifact's own database, or this browser when that isn't available */
+const KEY = 'her-tracker', local = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} } }
+const keep = () => { if (!db) try { localStorage.setItem(KEY, JSON.stringify(S)) } catch {} }
+const fail = e => { $('said').textContent = 'That didn\'t save. Check your connection and try again.'; console.warn(e) }
+async function put(coll, id, data) { if (data) S[coll][id] = data; else delete S[coll][id]; keep(); if (db) try { data ? await db.doc(`${coll}/${id}`).set(data) : await db.doc(`${coll}/${id}`).delete() } catch (e) { fail(e) } }
+const draw = () => { drawTop(); drawCal(); drawLog(); patchFilms() }
+
+document.addEventListener('change', e => { const k = e.target.dataset?.k; if (!k) return; put('ticks', k, e.target.checked ? { done: true, on: today() } : null); const id = e.target.id; drawTop(); drawCal(); $(id)?.focus() })
+$('cal').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; sel = b.dataset.d === today() ? null : b.dataset.d; drawTop(); drawCal(); $('day-' + b.dataset.d).focus({ preventScroll: true }); $('top').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) })
+$('logform').addEventListener('submit', async e => { e.preventDefault(); const d = $('ldate').value; const was = !!S.log[d]; await put('log', d, { date: d, subs: +$('lsubs').value, hours: +$('lhours').value, views: +$('lviews').value }); $('said').textContent = `${was ? 'Updated' : 'Saved'} ${say(d, { day: 'numeric', month: 'long' })}.`; for (const i of ['lsubs', 'lhours', 'lviews']) $(i).value = ''; $('ldate').value = today(); draw() })
+$('rows').addEventListener('click', async e => { const a = e.target.dataset.edit, b = e.target.dataset.del; if (a) { const q = S.log[a]; $('ldate').value = a; $('lsubs').value = q.subs; $('lhours').value = q.hours; $('lviews').value = q.views; $('lsubs').focus() } if (b) { const old = S.log[b]; await put('log', b, null); draw(); const s = $('said'); s.innerHTML = `Deleted ${esc(say(b, { day: 'numeric', month: 'long' }))}. <button type="button" class="quiet" id="undo">Undo</button>`; $('undo').onclick = async () => { await put('log', b, old); s.textContent = 'Restored.'; draw() } } })
+const pending = {}
+$('films').addEventListener('input', e => { const f = e.target.dataset.f, a = e.target.dataset.n; if (!f) return; const q = { ...(S.films[f] || {}) }; if (e.target.value === '') delete q[a]; else q[a] = +e.target.value; S.films[f] = q; const film = FILMS.find(x => x.id === f), [k, tx] = verdict(film); $('v-' + f).className = 'verdict ' + k; $('v-' + f).textContent = tx; $('per-' + f).textContent = per(film); clearTimeout(pending[f]); pending[f] = setTimeout(async () => { await put('films', f, S.films[f]); delete pending[f] }, 700) })
+
+$('facts').innerHTML = FACTS.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')
+const hot = self.claude?.hot, FORM = ['ldate', 'lsubs', 'lhours', 'lviews']
+hot?.snapshot(() => ({ sel, form: FORM.map(i => $(i).value) }))
+function start(d) { sel = d?.sel || null; $('ldate').value = today(); d?.form?.forEach((v, i) => { if (v) $(FORM[i]).value = v }); $('ldate').max = '2027-12-31'; S = { log: {}, films: {}, ticks: {}, ...local() }; drawFilms(); draw(); ready = true }
+hot?.ready ? hot.ready(start) : start({})
+const ro = new ResizeObserver(() => ready && drawLog()); ro.observe($('csubs'))
+let day = today(); setInterval(() => { if (today() !== day) { if ($('ldate').value === day) $('ldate').value = today(); day = today(); draw() } }, 60000)
+
+const got = self.claude?.use ? await self.claude.use('db') : null
+if (got) { db = got; for (const c of ['log', 'films', 'ticks']) db.collection(c).onSnapshot(s => { if (s.metadata?.fromCache && !s.docs.length) return; const o = {}; s.docs.forEach(d => { o[d.id] = { ...d.data() } }); if (c === 'films') for (const f in pending) if (S.films[f]) o[f] = S.films[f]; S[c] = o; draw() }, fail) }
+}
+</script>
+</body>
+</html>
