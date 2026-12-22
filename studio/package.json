@@ -1,0 +1,25 @@
+{
+  "name": "channel-studio",
+  "private": true,
+  "type": "module",
+  "description": "Turns a script file into a finished, narrated, animated YouTube video",
+  "scripts": {
+    "render": "node render.mjs",
+    "thumb": "node thumb.mjs"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "@phosphor-icons/core": "^2.1.1",
+    "d3-geo": "^3.1.2",
+    "flag-icons": "^7.9.0",
+    "three-globe": "^2.45.7",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

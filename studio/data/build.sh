@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Downloads the public-domain map layers and builds the relief maps. Safe to run again: finished files are skipped.
+set -euo pipefail
+cd "$(dirname "$0")"; mkdir -p ../build
+NE=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson
+for n in ne_50m_lakes ne_50m_rivers_lake_centerlines ne_10m_lakes ne_10m_rivers_lake_centerlines ne_10m_populated_places_simple; do [ -s "$n.geojson" ] || curl -fsSL --retry 4 -o "$n.geojson" "$NE/$n.geojson"; done
+cd ..
+world() { [ -s "data/$1.jpg" ] || node data/terrain.mjs "$1" -180 -80 180 83.5 4 $2; }
+world world "" & world world_paper paper & world world_night night & world world_floor floor & wait
+[ -s data/atlantic.elev ] || node data/terrain.mjs atlantic -78 33 0 48 7 3d floor iso500

@@ -1,0 +1,15 @@
+node_modules/
+studio/build/
+studio/models
+studio/data/*.elev
+studio/data/_t_*
+studio/episodes/_*
+videos/_*
+__pycache__/
+.DS_Store
+# built by studio/data/build.sh
+studio/data/ne_*.geojson
+studio/data/world*.jpg
+studio/data/world*.json
+studio/data/atlantic.jpg
+studio/data/atlantic.json
